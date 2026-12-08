@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Site | Direct Sourcing, Custom Gifts &amp; Packaging</title>
+  <meta name="description" content="Demo Site: Your one-stop solution for custom gifts, food packaging, coffee cups, branded packaging, and direct manufacturer sourcing at wholesale prices.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP 3 + ScrollTrigger for GPU-smooth scroll reveals -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- Lenis smooth momentum scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#050508',
+              navy: '#080a14',
+              blue: '#2563eb',
+              electric: '#2979ff',
+              magenta: '#ec4899',
+              purple: '#a855f7',
+              lime: '#86efac',
+              cyan: '#38bdf8',
+              yellow: '#fde047',
+              orange: '#fb923c',
+              lilac: '#c084fc'
+            }
+          },
+          fontFamily: {
+            serif: ['"Marcellus"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Styling & Precise Reproductions */
+    :root {
+      --bg-dark: #050508;
+      --glow-blue: rgba(37, 99, 235, 0.45);
+      --glow-purple: rgba(192, 38, 211, 0.4);
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Bocpak Icon Font */
+    @font-face {
+      font-family: "bocpak-icon";
+      src: url("assets/bocpak-icon.woff2") format("woff2");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    .bocpak-icon {
+      font-family: "bocpak-icon" !important;
+      font-style: normal;
+      font-weight: normal;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .bocpak-icon-box1:before { content: "\e00b"; }
+    .bocpak-icon-pizza-box:before { content: "\e02f"; }
+    .bocpak-icon-softdrinks:before { content: "\e043"; }
+    .bocpak-icon-shopping-bag1:before { content: "\e041"; }
+    .bocpak-icon-search:before { content: "\e0be"; }
+    .bocpak-icon-wishlist:before { content: "\e0d6"; }
+    .bocpak-icon-cart:before { content: "\e08a"; }
+
+    /* Hero Glow Background - 4K High Resolution Gradient */
+    .hero-glow-container {
+      position: relative;
+      height: calc(100vh - 80px);
+      height: calc(100dvh - 80px);
+      min-height: 520px;
+      background-color: #050508;
+      background-image: url('assets/gradient_background_4k.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    /* Ambient noise overlay */
+    .noise-layer {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Serif headline typography */
+    .hero-headline {
+      font-family: 'Marcellus', 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.1;
+    }
+
+    .hero-headline .highlight-blue {
+      color: #2757ff;
+      text-shadow: 0 0 35px rgba(39, 87, 255, 0.45);
+      display: inline-block;
+    }
+
+    /* Fixed Stable Typewriter Container - Anchors 'for' firmly at ONE exact place */
+    .typewriter-line {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: flex-start;
+      text-align: left;
+      width: 250px;
+      max-width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .typewriter-line {
+        width: 540px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .typewriter-line {
+        width: 760px;
+      }
+    }
+
+    .for-label {
+      flex-shrink: 0;
+      color: #ffffff;
+      user-select: none;
+      white-space: pre;
+    }
+
+    .typewriter-slot {
+      flex: 1;
+      display: inline-block;
+      text-align: left;
+      vertical-align: baseline;
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    /* Typewriter Cursor */
+    .typewriter-cursor {
+      display: inline-block;
+      color: #2757ff;
+      margin-left: 2px;
+      font-weight: 300;
+      text-shadow: 0 0 25px rgba(39, 87, 255, 0.9);
+      animation: blinkCursor 0.9s infinite;
+      user-select: none;
+      vertical-align: baseline;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Top pill eyebrow */
+    .eyebrow-pill {
+      font-family: 'Space Grotesk', sans-serif;
+      color: #f43f85;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(244, 63, 133, 0.4);
+    }
+
+    /* Hero Showcase Image Groups - Vertical Flexbox guarantees ZERO OVERLAP */
+    .hero-side-left {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 28px;
+      height: 85%;
+      max-height: 580px;
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+      animation: heroCardEnterLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-side-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: 28px;
+      height: 85%;
+      max-height: 580px;
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      z-index: 10;
+      animation: heroCardEnterRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes heroCardEnterLeft {
+      0% { opacity: 0; transform: translateY(-50%) translateX(-30px); }
+      100% { opacity: 1; transform: translateY(-50%) translateX(0px); }
+    }
+
+    @keyframes heroCardEnterRight {
+      0% { opacity: 0; transform: translateY(-50%) translateX(30px); }
+      100% { opacity: 1; transform: translateY(-50%) translateX(0px); }
+    }
+
+    .hero-prod-card {
+      position: relative;
+      pointer-events: auto;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      background: rgba(15, 20, 32, 0.6);
+    }
+
+    .hero-prod-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Ambient float cycles */
+    @keyframes cardFloatA {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(0.4deg); }
+    }
+    @keyframes cardFloatB {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(6px) rotate(-0.5deg); }
+    }
+    @keyframes cardFloatC {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes cardFloatD {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(5px) rotate(0.4deg); }
+    }
+    @keyframes cardFloatE {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes cardFloatF {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(5px) rotate(-0.4deg); }
+    }
+
+    .card-float-1 { animation: cardFloatA 5.6s ease-in-out infinite; }
+    .card-float-2 { animation: cardFloatB 6.8s ease-in-out infinite; }
+    .card-float-3 { animation: cardFloatC 5.9s ease-in-out infinite; }
+    .card-float-4 { animation: cardFloatD 7.2s ease-in-out infinite; }
+    .card-float-5 { animation: cardFloatE 6.4s ease-in-out infinite; }
+    .card-float-6 { animation: cardFloatF 6.0s ease-in-out infinite; }
+
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .hero-side-left {
+        left: 10px;
+        width: 140px;
+        height: 80%;
+      }
+      .hero-side-right {
+        right: 10px;
+        width: 140px;
+        height: 80%;
+      }
+      .hero-prod-card {
+        transform: scale(0.78);
+        transform-origin: center center;
+      }
+    }
+
+
+
+    /* Badges Fade/Glide In Entrance */
+    .badges-group {
+      animation: badgesEntrance 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    @keyframes badgesEntrance {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Badge Pills */
+    .filter-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      color: #111827;
+      box-shadow: 0 8px 20px -3px rgba(0, 0, 0, 0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+      user-select: none;
+    }
+
+    /* Moving Marquee Ticker Banner - Pristine White Theme */
+    .marquee-banner-wrap {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 0;
+      overflow: hidden;
+      z-index: 25;
+      box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.03);
+    }
+
+    .marquee-mask {
+      overflow: hidden;
+      display: flex;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    }
+
+    .marquee-content {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      white-space: nowrap;
+      animation: marqueeContinuous 45s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes marqueeContinuous {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 1.15rem;
+      border-radius: 9999px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      letter-spacing: 0.01em;
+      cursor: default;
+      user-select: none;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .marquee-icon-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Smooth scroll margins for sticky header */
+    #why-choose-us, #shopping-categories, #promo-banners, #popular-print-products, #packaging-process, #testimonials, #help-center {
+      scroll-margin-top: 85px;
+    }
+
+    /* Custom Range Sliders */
+    input[type=range] {
+      accent-color: #2563eb;
+    }
+
+    /* Clean Elevated Panels */
+    .glass-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    .glass-panel:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    /* GPU layer hint for GSAP ScrollTrigger collage & promo card reveals */
+    .reveal-up-card,
+    .why-col-left,
+    .why-col-right,
+    .promo-card-left,
+    .promo-card-right {
+      will-change: transform, opacity;
+    }
+
+    /* Smooth FAQ accordion expand/collapse using CSS Grid height interpolation */
+    .faq-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.is-open .faq-collapse {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .faq-collapse-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .faq-answer-text {
+      transform: translateY(-6px);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.is-open .faq-answer-text {
+      transform: translateY(0);
+    }
+
+    .faq-icon {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(90deg);
+    }
+
+    /* Lenis smooth scroll base integration */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    html.lenis,
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    /* Continuous testimonials rotation (never pauses on hover, active, or focus) */
+    .testimonials-marquee {
+      display: flex;
+      width: max-content;
+      gap: 24px;
+      padding-right: 24px;
+      animation: testimonialsLoop 32s linear infinite;
+      will-change: transform;
+    }
+
+    .testimonials-marquee:hover,
+    .testimonials-marquee:active,
+    .testimonials-marquee:focus-within {
+      animation-play-state: running;
+    }
+
+    @keyframes testimonialsLoop {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- EXACT BOCPAK WHITE NAVIGATION BAR (Directly at Top) -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Left: Logo & Category Navigation -->
+      <div class="flex items-center gap-7 lg:gap-10">
+        
+        <!-- Demo Site Logo -->
+        <a href="#" class="flex-shrink-0 inline-flex items-center gap-2.5 group">
+          <span class="w-8 h-8 rounded-xl bg-[#ff4a5d] flex items-center justify-center shadow-sm shadow-[#ff4a5d]/25 shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+            </svg>
+          </span>
+          <span class="font-sans font-extrabold text-[21px] sm:text-[23px] tracking-tight text-gray-900">Demo Site</span>
+        </a>
+
+        <!-- Main Nav Items Matching Screenshot -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-gray-900 font-bold text-[14.5px]">
+          
+          <!-- All Products with Dropdown -->
+          <div class="relative group py-6">
+            <a href="products.html" class="flex items-center gap-1.5 hover:text-[#ff4a5d] transition-colors focus:outline-none cursor-pointer">
+              <span>All Products</span>
+              <svg class="w-3.5 h-3.5 text-gray-700 group-hover:text-[#ff4a5d] transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <!-- Dropdown Menu: All Services -->
+            <div class="absolute top-full left-0 w-[680px] max-w-[92vw] bg-white text-gray-900 rounded-2xl shadow-2xl border border-gray-100 p-5 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-50">
+              <div class="flex items-center justify-between px-3 py-2 mb-4 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold">
+                <span>All Demo Site Products &amp; Services</span>
+                <a href="products.html" class="hover:underline inline-flex items-center gap-1">
+                  <span>Browse Full Catalog</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-3 gap-5">
+                <!-- Column 1: Gifting Services -->
+                <div>
+                  <div class="text-[11px] font-mono uppercase text-gray-400 tracking-wider mb-2 font-bold px-2">Gift Services</div>
+                  <div class="space-y-0.5 text-xs">
+                    <a href="products.html?category=Kids%27+Gifts" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Kids&rsquo; Gifts</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Wedding+Gifts" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Wedding Gifts</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Guest+Gift+Hampers" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Guest Gift Hampers</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Festive+Gifts" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Festive Gifts</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Promotional+Products" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Promotional Products</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Personalized+Gifts" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Personalized Gifts</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Column 2: Packaging, Sourcing & Print Services -->
+                <div>
+                  <div class="text-[11px] font-mono uppercase text-gray-400 tracking-wider mb-2 font-bold px-2">Packaging &amp; Sourcing</div>
+                  <div class="space-y-0.5 text-xs">
+                    <a href="products.html?category=Food+Packaging" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Food Packaging</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Coffee+Cups" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Coffee Cups</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Branded+Packaging" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Branded Packaging</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Custom+Packaging" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Custom Packaging</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Custom+Sourcing" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Custom Sourcing</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                    <a href="products.html?category=Custom+Printing+%26+Branding" class="flex items-center justify-between px-2.5 py-2 rounded-lg font-semibold text-gray-800 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      <span>Custom Printing &amp; Branding</span><span class="text-gray-300">&rsaquo;</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Column 3: Interactive Tools & Packaging Formats -->
+                <div>
+                  <div class="text-[11px] font-mono uppercase text-gray-400 tracking-wider mb-2 font-bold px-2">Custom Formats</div>
+                  <div class="space-y-1">
+                    <a href="products.html?category=Custom+Packaging" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                      <span class="w-7 h-7 rounded-lg bg-red-50 text-[#ff4a5d] flex items-center justify-center shrink-0"><i class="bocpak-icon bocpak-icon-box1 text-base"></i></span>
+                      <div>
+                        <div class="text-xs font-bold text-gray-900">Custom Boxes</div>
+                        <div class="text-[11px] text-gray-500">Shipping &amp; rigid boxes</div>
+                      </div>
+                    </a>
+                    <a href="products.html?category=Branded+Packaging" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                      <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i class="bocpak-icon bocpak-icon-pizza-box text-base"></i></span>
+                      <div>
+                        <div class="text-xs font-bold text-gray-900">Mailers</div>
+                        <div class="text-[11px] text-gray-500">Corrugated &amp; tuck-top</div>
+                      </div>
+                    </a>
+                    <a href="products.html?category=Coffee+Cups" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                      <span class="w-7 h-7 rounded-lg bg-yellow-50 text-yellow-600 flex items-center justify-center shrink-0"><i class="bocpak-icon bocpak-icon-softdrinks text-base"></i></span>
+                      <div>
+                        <div class="text-xs font-bold text-gray-900">Tubes &amp; Bottles</div>
+                        <div class="text-[11px] text-gray-500">Cylinders &amp; drinkware</div>
+                      </div>
+                    </a>
+                    <a href="products.html?category=Food+Packaging" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                      <span class="w-7 h-7 rounded-lg bg-green-50 text-green-600 flex items-center justify-center shrink-0"><i class="bocpak-icon bocpak-icon-shopping-bag1 text-base"></i></span>
+                      <div>
+                        <div class="text-xs font-bold text-gray-900">Bags &amp; Pouches</div>
+                        <div class="text-[11px] text-gray-500">Kraft bags &amp; pouches</div>
+                      </div>
+                    </a>
+                    <button type="button" onclick="openSampleKitModal()" class="w-full text-left flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 hover:bg-blue-50 transition-colors cursor-pointer mt-1">
+                      <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center shrink-0 text-xs font-bold">+</span>
+                      <div>
+                        <div class="text-xs font-bold text-gray-900">Request Sample Kit</div>
+                        <div class="text-[11px] text-gray-500">Wholesale material pack</div>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boxes -->
+          <a href="products.html?category=Custom+Packaging" class="flex items-center gap-2 hover:text-[#ff4a5d] transition-colors group">
+            <i class="bocpak-icon bocpak-icon-box1 text-[26px] text-gray-900 group-hover:text-[#ff4a5d] transition-colors"></i>
+            <span>Boxes</span>
+          </a>
+
+          <!-- Mailers -->
+          <a href="products.html?category=Branded+Packaging" class="flex items-center gap-2 hover:text-[#ff4a5d] transition-colors group">
+            <i class="bocpak-icon bocpak-icon-pizza-box text-[26px] text-gray-900 group-hover:text-[#ff4a5d] transition-colors"></i>
+            <span>Mailers</span>
+          </a>
+
+          <!-- Tubes -->
+          <a href="products.html?category=Coffee+Cups" class="flex items-center gap-2 hover:text-[#ff4a5d] transition-colors group">
+            <i class="bocpak-icon bocpak-icon-softdrinks text-[26px] text-gray-900 group-hover:text-[#ff4a5d] transition-colors"></i>
+            <span>Tubes</span>
+          </a>
+
+          <!-- Bags -->
+          <a href="products.html?category=Food+Packaging" class="flex items-center gap-2 hover:text-[#ff4a5d] transition-colors group">
+            <i class="bocpak-icon bocpak-icon-shopping-bag1 text-[26px] text-gray-900 group-hover:text-[#ff4a5d] transition-colors"></i>
+            <span>Bags</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <!-- Right: Action Button -->
+      <div class="flex items-center gap-4 sm:gap-6 text-gray-900">
+        <!-- CTA Quote Button -->
+        <button type="button" onclick="openSampleKitModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#111111] hover:bg-[#ff4a5d] transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer">
+          <span>Get Quote</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- HERO SECTION                               -->
+  <!-- ========================================== -->
+  <section id="hero-section" class="hero-glow-container relative flex items-center justify-center px-4 sm:px-6 overflow-hidden">
+    
+    <!-- Ambient Noise Layer -->
+    <div class="noise-layer"></div>
+
+    <!-- ========================================== -->
+    <!-- LEFT GROUP - 3 SHOWCASE IMAGES (<= 3x3 in) -->
+    <!-- ========================================== -->
+    <div class="hero-side-left hidden lg:flex">
+      <!-- Image L1: Custom Food Packaging (Top Left) -->
+      <div class="hero-prod-card card-float-1" 
+           style="width: 135px; height: 135px; margin-left: 20px;" 
+           title="Paper Packaging & Takeaway Boxes">
+        <img src="assets/hero_food_packaging.jpg" alt="Custom food packaging, takeaway boxes and bags" />
+      </div>
+
+      <!-- Image L2: Coffee & Drink Cups (Mid Left) -->
+      <div class="hero-prod-card card-float-2" 
+           style="width: 145px; height: 145px; margin-left: 0px;" 
+           title="Custom Printing & Beverage Containers">
+        <img src="assets/hero_coffee_cups.jpg" alt="Custom coffee cups, cold drink tumblers and dessert tubs" />
+      </div>
+
+      <!-- Image L3: Paper & Tissue Packaging (Bottom Left) -->
+      <div class="hero-prod-card card-float-3" 
+           style="width: 135px; height: 135px; margin-left: 24px;" 
+           title="Paper Packaging & Tissue">
+        <img src="assets/hero_paper_tissue.jpg" alt="Paper towels, tissue box and branded wrap rolls" />
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- RIGHT GROUP - 3 SHOWCASE IMAGES (<= 3x3 in)-->
+    <!-- ========================================== -->
+    <div class="hero-side-right hidden lg:flex">
+      <!-- Image R1: Luxury Gift & Wedding Hamper (Top Right) -->
+      <div class="hero-prod-card card-float-4" 
+           style="width: 135px; height: 135px; margin-right: 20px;" 
+           title="Luxury Wedding & Event Gift Boxes">
+        <img src="assets/hero_gift_luxury.jpg" alt="Luxury cream gift hamper box with ribbon, candle and chocolates" />
+      </div>
+
+      <!-- Image R2: Executive Gift Hamper Box (Mid Right) -->
+      <div class="hero-prod-card card-float-5" 
+           style="width: 145px; height: 145px; margin-right: 0px;" 
+           title="Custom Rigid Gift Boxes">
+        <img src="assets/hero_gift_corporate.jpg" alt="Navy and gold luxury rigid gift hamper box with bottle, notebook and mug" />
+      </div>
+
+      <!-- Image R3: Custom Kids & Retail Gift Box (Bottom Right) -->
+      <div class="hero-prod-card card-float-6" 
+           style="width: 135px; height: 135px; margin-right: 24px;" 
+           title="Custom Printed Kids & Specialty Gift Boxes">
+        <img src="assets/hero_gift_kids.jpg" alt="Corporate gifting for kids custom printed pastel hamper box with toys and stationery" />
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CENTER CONTENT - EXACT TYPOGRAPHY & PILLS  -->
+    <!-- ========================================== -->
+    <div class="relative z-20 max-w-6xl mx-auto text-center px-4 sm:px-6">
+      
+      <!-- Eyebrow: DIRECT SOURCING. BETTER PRICING. -->
+      <div class="mb-5 sm:mb-7">
+        <span class="eyebrow-pill inline-block">DIRECT SOURCING. BETTER PRICING.</span>
+      </div>
+
+      <!-- Main Serif Headline with Stable Typewriter -->
+      <h1 class="hero-headline text-[26px] sm:text-4xl md:text-6xl lg:text-[76px] xl:text-[80px] text-white mb-6 sm:mb-8 tracking-normal leading-[1.14] text-center">
+        <span class="block">Your One-Stop Solution</span>
+        <span class="typewriter-line">
+          <span class="for-label">for&nbsp;</span>
+          <span class="typewriter-slot highlight-blue">
+            <span id="typewriter-text">Custom Gifts</span><span class="typewriter-cursor">|</span>
+          </span>
+        </span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-gray-300 text-base sm:text-lg md:text-xl font-normal mb-7 sm:mb-10 max-w-4xl mx-auto leading-relaxed">
+        Every product is sourced directly from manufacturers, at competitive wholesale prices.
+      </p>
+
+      <!-- 10 Floating Pastel Category Chips with subtle tilt -->
+      <div class="badges-group flex flex-wrap items-center justify-center gap-3 sm:gap-3.5 max-w-4xl mx-auto">
+        <!-- 1. Kids' Gifts -->
+        <span class="filter-badge bg-[#9fe88d] text-[#0f172a]" style="transform: rotate(-1.5deg);">
+          # KIDS' GIFTS
+        </span>
+
+        <!-- 4. Wedding Gifts -->
+        <span class="filter-badge bg-[#38bdf8] text-[#0f172a]" style="transform: rotate(2.5deg);">
+          # WEDDING GIFTS
+        </span>
+
+        <!-- 5. Festive Gifts -->
+        <span class="filter-badge bg-[#fda4af] text-[#0f172a]" style="transform: rotate(-2deg);">
+          # FESTIVE GIFTS
+        </span>
+
+        <!-- 6. Guest Gift Hampers -->
+        <span class="filter-badge bg-[#86efac] text-[#0f172a]" style="transform: rotate(1.5deg);">
+          # GUEST GIFT HAMPERS
+        </span>
+
+        <!-- 7. Promotional Products -->
+        <span class="filter-badge bg-[#f9db57] text-[#0f172a]" style="transform: rotate(-2deg);">
+          # PROMOTIONAL PRODUCTS
+        </span>
+
+        <!-- 8. Personalized Gifts -->
+        <span class="filter-badge bg-[#fa9c68] text-[#0f172a]" style="transform: rotate(2deg);">
+          # PERSONALIZED GIFTS
+        </span>
+
+        <!-- 9. Branded Packaging -->
+        <span class="filter-badge bg-[#c59cf7] text-[#0f172a]" style="transform: rotate(-1.5deg);">
+          # BRANDED PACKAGING
+        </span>
+
+        <!-- 10. Custom Packaging -->
+        <span class="filter-badge bg-[#67e8f9] text-[#0f172a]" style="transform: rotate(2deg);">
+          # CUSTOM PACKAGING
+        </span>
+
+        <!-- 11. Custom Sourcing -->
+        <span class="filter-badge bg-[#fcd34d] text-[#0f172a]" style="transform: rotate(2.5deg);">
+          # CUSTOM SOURCING
+        </span>
+
+        <!-- 12. Custom Printing & Branding -->
+        <span class="filter-badge bg-[#c084fc] text-[#0f172a]" style="transform: rotate(-2deg);">
+          # CUSTOM PRINTING &amp; BRANDING
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================== -->
+  <!-- MOVING VALUE PROPOSITIONS MARQUEE BANNER   -->
+  <!-- ========================================== -->
+  <div class="marquee-banner-wrap" aria-label="Key Advantages &amp; Packaging Capabilities">
+    <div class="marquee-mask">
+      <div class="marquee-content">
+        
+        <!-- ================= SET 1 ================= -->
+        <!-- 1. Fast & Reliable Shipping -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-cyan-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </span>
+          <span>Fast &amp; Reliable Shipping</span>
+        </div>
+
+        <!-- 2. Direct Sourcing from Manufacturers -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-purple-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </span>
+          <span>Direct Sourcing from Manufacturers</span>
+        </div>
+
+        <!-- 3. Premium Quality Gifts & Packaging -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-amber-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+            </svg>
+          </span>
+          <span>Premium Quality Gifts &amp; Packaging</span>
+        </div>
+
+        <!-- 4. Custom Printing & Branding -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-fuchsia-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 5 5 0 013-4.5V11a7 7 0 1114 0v1.5a5 5 0 013 4.5 4 4 0 01-4 4H7z"/>
+              <circle cx="9" cy="9" r="1.5" fill="currentColor"/>
+              <circle cx="15" cy="9" r="1.5" fill="currentColor"/>
+              <circle cx="12" cy="13" r="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>Custom Printing &amp; Branding</span>
+        </div>
+
+        <!-- 5. One-Stop Gifting Solution -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-blue-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </span>
+          <span>One-Stop Gifting Solution</span>
+        </div>
+
+        <!-- 6. Competitive Wholesale Prices -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-emerald-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+            </svg>
+          </span>
+          <span>Competitive Wholesale Prices</span>
+        </div>
+
+        <!-- 7. Direct Imports from India & China Manufacturers -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-teal-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </span>
+          <span>Direct Imports from India &amp; China Manufacturers</span>
+        </div>
+
+        <!-- 8. 200+ Manufacturing Partners -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-indigo-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </span>
+          <span>200+ Manufacturing Partners</span>
+        </div>
+
+        <!-- 9. Customized Gifting Solutions -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-rose-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+            </svg>
+          </span>
+          <span>Customized Gifting Solutions</span>
+        </div>
+
+        <!-- 10. Bulk Order Fulfillment -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-orange-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+          </span>
+          <span>Bulk Order Fulfillment</span>
+        </div>
+
+        <!-- 11. Custom Product Sourcing -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-sky-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </span>
+          <span>Custom Product Sourcing</span>
+        </div>
+
+        <!-- ================= SET 2 (SEAMLESS REPEAT) ================= -->
+        <!-- 1. Fast & Reliable Shipping -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-cyan-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </span>
+          <span>Fast &amp; Reliable Shipping</span>
+        </div>
+
+        <!-- 2. Direct Sourcing from Manufacturers -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-purple-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </span>
+          <span>Direct Sourcing from Manufacturers</span>
+        </div>
+
+        <!-- 3. Premium Quality Gifts & Packaging -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-amber-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+            </svg>
+          </span>
+          <span>Premium Quality Gifts &amp; Packaging</span>
+        </div>
+
+        <!-- 4. Custom Printing & Branding -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-fuchsia-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 5 5 0 013-4.5V11a7 7 0 1114 0v1.5a5 5 0 013 4.5 4 4 0 01-4 4H7z"/>
+              <circle cx="9" cy="9" r="1.5" fill="currentColor"/>
+              <circle cx="15" cy="9" r="1.5" fill="currentColor"/>
+              <circle cx="12" cy="13" r="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>Custom Printing &amp; Branding</span>
+        </div>
+
+        <!-- 5. One-Stop Gifting Solution -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-blue-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </span>
+          <span>One-Stop Gifting Solution</span>
+        </div>
+
+        <!-- 6. Competitive Wholesale Prices -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-emerald-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+            </svg>
+          </span>
+          <span>Competitive Wholesale Prices</span>
+        </div>
+
+        <!-- 7. Direct Imports from India & China Manufacturers -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-teal-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </span>
+          <span>Direct Imports from India &amp; China Manufacturers</span>
+        </div>
+
+        <!-- 8. 200+ Manufacturing Partners -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-indigo-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </span>
+          <span>200+ Manufacturing Partners</span>
+        </div>
+
+        <!-- 9. Customized Gifting Solutions -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-rose-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+            </svg>
+          </span>
+          <span>Customized Gifting Solutions</span>
+        </div>
+
+        <!-- 10. Bulk Order Fulfillment -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-orange-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+          </span>
+          <span>Bulk Order Fulfillment</span>
+        </div>
+
+        <!-- 11. Custom Product Sourcing -->
+        <div class="marquee-pill">
+          <span class="marquee-icon-box text-sky-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </span>
+          <span>Custom Product Sourcing</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <main class="bg-white text-slate-900">
+
+  <!-- ========================================== -->
+  <!-- WHY CHOOSE US SECTION                      -->
+  <!-- ========================================== -->
+  <section id="why-choose-us" class="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+      <!-- Left Column: Eyebrow, Editorial Headline & 3 Value Pillars -->
+      <div class="lg:col-span-6">
+        <span class="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-blue-600 block mb-3">
+          Why Choose Us?
+        </span>
+        <h2 class="text-3xl sm:text-[36px] font-serif text-slate-900 leading-[1.18] mb-10">
+          Source custom gifts &amp; packaging with an expert&rsquo;s help
+        </h2>
+
+        <div class="space-y-8">
+          <!-- Feature 1 -->
+          <div class="flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 relative flex items-center justify-center mt-0.5">
+              <span class="absolute w-9 h-9 rounded-full bg-emerald-100/90 -bottom-0.5 -right-0.5"></span>
+              <svg class="w-9 h-9 text-emerald-500 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-serif text-xl text-slate-900 mb-1.5">Direct Factory Sourcing</h3>
+              <p class="text-sm text-slate-600 leading-relaxed max-w-md">
+                Skip middlemen with 200+ vetted manufacturing partners across India and China at competitive wholesale prices.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 relative flex items-center justify-center mt-0.5">
+              <span class="absolute w-9 h-9 rounded-full bg-emerald-100/90 -bottom-0.5 -right-0.5"></span>
+              <svg class="w-9 h-9 text-emerald-500 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-serif text-xl text-slate-900 mb-1.5">Custom Gifts &amp; Branded Packaging</h3>
+              <p class="text-sm text-slate-600 leading-relaxed max-w-md">
+                End-to-end tailored corporate hampers, wedding and festive gifts, and custom printed boxes built around your brand.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 relative flex items-center justify-center mt-0.5">
+              <span class="absolute w-9 h-9 rounded-full bg-emerald-100/90 -bottom-0.5 -right-0.5"></span>
+              <svg class="w-9 h-9 text-emerald-500 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-serif text-xl text-slate-900 mb-1.5">Reliable Bulk Fulfillment</h3>
+              <p class="text-sm text-slate-600 leading-relaxed max-w-md">
+                Dedicated quality assurance, flexible minimums, and fast shipping for retail, corporate, and promotional campaigns.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Staggered 2x2 Showcase Collage with Soft Mint Backdrop -->
+      <div class="lg:col-span-6 relative flex items-center justify-center">
+        <!-- Soft pastel mint geometric backdrop behind center of the 4 cards -->
+        <div class="absolute w-[62%] h-[62%] bg-[#d1fae5]/80 rounded-3xl z-0"></div>
+
+        <div id="why-collage-grid" class="grid grid-cols-2 gap-4 sm:gap-5 relative z-10 w-full max-w-lg">
+          <!-- Left sub-column (staggered slightly lower) -->
+          <div class="why-col-left space-y-4 sm:space-y-5 mt-8 sm:mt-10">
+            <div class="reveal-up-card aspect-square rounded-2xl overflow-hidden shadow-lg border border-slate-100 bg-white">
+              <img src="assets/hero_gift_luxury.jpg" alt="Luxury ribbon gift hamper box with candle and chocolates" class="w-full h-full object-cover" />
+            </div>
+            <div class="reveal-up-card aspect-square rounded-2xl overflow-hidden shadow-lg border border-slate-100 bg-white">
+              <img src="assets/why_choose_packaging_suite.jpg" alt="Custom branded packaging, gift boxes, pouches, cups, labels and hotel amenities" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <!-- Right sub-column -->
+          <div class="why-col-right space-y-4 sm:space-y-5">
+            <div class="reveal-up-card aspect-square rounded-2xl overflow-hidden shadow-lg border border-slate-100 bg-white">
+              <img src="assets/hero_gift_corporate.jpg" alt="Navy and gold executive corporate gift box" class="w-full h-full object-cover" />
+            </div>
+            <div class="reveal-up-card aspect-square rounded-2xl overflow-hidden shadow-lg border border-slate-100 bg-white">
+              <img src="assets/hero_gift_kids.jpg" alt="Corporate gifting for kids custom printed hamper box" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SHOPPING BY CATEGORIES SECTION             -->
+  <!-- ========================================== -->
+  <section id="shopping-categories" class="py-16 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    
+    <!-- Header Row -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12">
+      <h2 class="text-3xl sm:text-[36px] font-serif text-slate-900 tracking-tight">
+        Shopping by categories
+      </h2>
+      <a href="products.html" class="inline-flex items-center gap-1.5 self-start sm:self-auto bg-[#2563eb] hover:bg-blue-700 text-white text-[11px] font-sans font-bold uppercase tracking-wider px-5 py-2.5 rounded-md shadow-sm transition-colors">
+        <span>SEE ALL SHOP</span>
+        <span aria-hidden="true">&rsaquo;</span>
+      </a>
+    </div>
+
+    <!-- 3x2 Symmetrical Circular Category Grid (6 Items) -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-12 max-w-4xl mx-auto">
+      
+      <!-- 1. Kids' Gifts -->
+      <a href="products.html?category=Kids%27+Gifts" class="group text-center focus:outline-none cursor-pointer block">
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden mx-auto mb-4 bg-slate-100 shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
+          <img src="assets/hero_gift_kids.jpg" alt="Kids' Gifts" class="w-full h-full object-cover" />
+        </div>
+        <span class="block font-serif text-[16px] sm:text-[17px] text-slate-900 group-hover:text-blue-600 transition-colors">Kids&rsquo; Gifts</span>
+      </a>
+
+      <!-- 2. Wedding Gifts -->
+      <a href="products.html?category=Wedding+Gifts" class="group text-center focus:outline-none cursor-pointer block">
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden mx-auto mb-4 bg-slate-100 shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
+          <img src="assets/hero_gift_luxury.jpg" alt="Wedding Gifts" class="w-full h-full object-cover" />
+        </div>
+        <span class="block font-serif text-[16px] sm:text-[17px] text-slate-900 group-hover:text-blue-600 transition-colors">Wedding Gifts</span>
+      </a>
+
+      <!-- 3. Guest Gift Hampers -->
+      <a href="products.html?category=Guest+Gift+Hampers" class="group text-center focus:outline-none cursor-pointer block">
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden mx-auto mb-4 bg-slate-100 shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
+          <img src="assets/hero_hotel_amenities.jpg" alt="Guest Gift Hampers" class="w-full h-full object-cover" />
+        </div>
+        <span class="block font-serif text-[16px] sm:text-[17px] text-slate-900 group-hover:text-blue-600 transition-colors">Guest Gift Hampers</span>
+      </a>
+
+      <!-- 4. Food Packaging -->
+      <a href="products.html?category=Food+Packaging" class="group text-center focus:outline-none cursor-pointer block">
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden mx-auto mb-4 bg-slate-100 shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
+          <img src="assets/hero_food_packaging.jpg" alt="Food packaging" class="w-full h-full object-cover" />
+        </div>
+        <span class="block font-serif text-[16px] sm:text-[17px] text-slate-900 group-hover:text-blue-600 transition-colors">Food Packaging</span>
+      </a>
+
+      <!-- 5. Coffee Cups -->
+      <a href="products.html?category=Coffee+Cups" class="group text-center focus:outline-none cursor-pointer block">
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden mx-auto mb-4 bg-slate-100 shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
+          <img src="assets/hero_coffee_cups.jpg" alt="Coffee cups" class="w-full h-full object-cover" />
+        </div>
+        <span class="block font-serif text-[16px] sm:text-[17px] text-slate-900 group-hover:text-blue-600 transition-colors">Coffee Cups</span>
+      </a>
+
+      <!-- 6. Branded Packaging -->
+      <a href="products.html?category=Branded+Packaging" class="group text-center focus:outline-none cursor-pointer block">
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden mx-auto mb-4 bg-slate-100 shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
+          <img src="assets/why_choose_packaging_suite.jpg" alt="Branded packaging" class="w-full h-full object-cover" />
+        </div>
+        <span class="block font-serif text-[16px] sm:text-[17px] text-slate-900 group-hover:text-blue-600 transition-colors">Branded Packaging</span>
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================== -->
+  <!-- BENTO PROMOTIONAL PACKAGING SHOWCASE       -->
+  <!-- ========================================== -->
+  <section id="promo-banners" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-x-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+
+      <!-- Left Tall Featured Promo Card: High Quality Printing -->
+      <a href="products.html?category=Custom+Printing+%26+Branding"
+         class="promo-card-left lg:col-span-6 relative rounded-2xl overflow-hidden p-7 sm:p-10 min-h-[540px] flex flex-col justify-between shadow-sm group"
+         style="background: linear-gradient(155deg, #d796d8 0%, #ee9fd4 52%, #f4c2dc 100%);">
+
+        <!-- Diagonal Striped Graphic Accent Bands in Bottom Half -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[54%] overflow-hidden z-0">
+          <div class="absolute -inset-x-20 top-8 h-24 bg-[#640a35] -rotate-[8deg]"></div>
+          <div class="absolute -inset-x-20 top-24 h-24 bg-[#071154] -rotate-[8deg]"></div>
+          <div class="absolute -inset-x-20 top-40 h-20 bg-[#f7d8cc] -rotate-[8deg]"></div>
+          <div class="absolute -inset-x-20 bottom-0 h-20 bg-[#40d9ff] -rotate-[8deg] translate-y-4"></div>
+        </div>
+
+        <!-- Top Text & Checklist Row -->
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+          <div>
+            <span class="block text-[11px] font-sans font-bold uppercase tracking-[0.14em] text-white/95 mb-2.5">
+              AT AFFORDABLE PRICES
+            </span>
+            <h2 class="font-serif text-4xl sm:text-[42px] text-white leading-[1.1] tracking-tight">
+              High Quality<br>Printing
+            </h2>
+          </div>
+
+          <ul class="space-y-2.5 text-[13px] font-medium text-white pt-1 shrink-0">
+            <li class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#e86af0] inline-flex items-center justify-center shrink-0">
+                <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span>Save cost &amp; time</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#e86af0] inline-flex items-center justify-center shrink-0">
+                <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span>More reliability</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#e86af0] inline-flex items-center justify-center shrink-0">
+                <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span>More brand impact</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#e86af0] inline-flex items-center justify-center shrink-0">
+                <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span>Become sustainable</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bottom Packaging Pouches / Prints Showcase + Scalloped 30% Sale Badge -->
+        <div class="relative z-10 mt-8 h-[265px] flex items-end justify-between">
+          <div class="relative w-full h-full flex items-end justify-start gap-3 sm:gap-4 pl-2">
+            <div class="w-32 sm:w-36 h-40 rounded-xl overflow-hidden shadow-2xl border-2 border-white/80 bg-white -rotate-6 translate-y-2 transition-transform duration-300 group-hover:-rotate-3">
+              <img src="assets/hero_food_packaging.jpg" alt="Custom printed stand-up food pouches" class="w-full h-full object-cover" />
+            </div>
+            <div class="w-32 sm:w-36 h-44 rounded-xl overflow-hidden shadow-2xl border-2 border-white/90 bg-white rotate-3 -translate-y-8 transition-transform duration-300 group-hover:rotate-1">
+              <img src="assets/hero_custom_labels.jpg" alt="High quality printed roll labels and packaging" class="w-full h-full object-cover" />
+            </div>
+            <div class="hidden sm:block w-32 h-36 rounded-xl overflow-hidden shadow-2xl border-2 border-white/80 bg-white -rotate-3 translate-y-1 transition-transform duration-300 group-hover:rotate-0">
+              <img src="assets/hero_paper_tissue.jpg" alt="Printed paper wraps and sleeves" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <!-- Scalloped White "Sale up to 30%" Seal -->
+          <div class="relative flex-shrink-0 w-28 h-28 -translate-y-6 -translate-x-2 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg" aria-hidden="true">
+              <path fill="#ffffff" d="M60 4 L68 12 L79 7 L84 18 L96 16 L97 28 L109 30 L106 42 L116 48 L109 58 L116 68 L106 75 L109 87 L97 89 L96 101 L84 99 L79 110 L68 105 L60 113 L52 105 L41 110 L36 99 L24 101 L23 89 L11 87 L14 75 L4 68 L11 58 L4 48 L14 42 L11 30 L23 28 L24 16 L36 18 L41 7 L52 12 Z"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center leading-tight">
+              <span class="text-[11px] font-sans font-semibold text-slate-600">Sale up to</span>
+              <span class="text-2xl sm:text-[28px] font-sans font-extrabold text-[#1d63ff] tracking-tight">30%</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Right Stacked Column: 2 Promo Banners -->
+      <div class="lg:col-span-6 flex flex-col gap-5 sm:gap-6">
+
+        <!-- Right Top Banner: Orange "Packaging with Personalized" -->
+        <div class="promo-card-right relative rounded-2xl overflow-hidden p-7 sm:p-8 min-h-[258px] flex-1 flex items-center justify-between shadow-sm"
+             style="background: linear-gradient(135deg, #f3701a 0%, #fb932c 100%);">
+          <div class="relative z-10 max-w-[58%]">
+            <h3 class="font-serif text-3xl sm:text-[34px] text-white leading-[1.15] mb-3">
+              Packaging with<br>Personalized
+            </h3>
+            <p class="text-xs sm:text-[13px] text-white/95 leading-relaxed mb-5 max-w-[240px]">
+              Make a great first impression on your customers!
+            </p>
+            <a href="products.html?category=Personalized+Gifts"
+               class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-900 font-sans font-bold text-[11px] uppercase tracking-wider px-5 py-3 rounded-md shadow-sm transition-colors">
+              <span>EXPLORE MORE</span>
+              <span aria-hidden="true">&rsaquo;</span>
+            </a>
+          </div>
+
+          <!-- Right Floating Cup Visuals -->
+          <div class="relative z-10 w-[40%] h-44 sm:h-52 flex items-center justify-end pointer-events-none">
+            <div class="w-40 sm:w-48 h-40 sm:h-48 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/25 rotate-6 translate-x-2">
+              <img src="assets/hero_coffee_cups.jpg" alt="Personalized printed cups and sleeves" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Bottom Banner: Blue "SHOPPING DAY 20% OFF / Try Before You Buy" -->
+        <div class="promo-card-right relative rounded-2xl overflow-hidden p-7 sm:p-8 min-h-[258px] flex-1 flex items-center justify-between shadow-sm"
+             style="background: linear-gradient(135deg, #005b96 0%, #0375b8 100%);">
+          <div class="relative z-10 max-w-[52%]">
+            <span class="block text-xs sm:text-[13px] font-sans font-bold uppercase tracking-wider text-white/95 mb-0.5">
+              SHOPPING DAY
+            </span>
+            <div class="text-3xl sm:text-[38px] font-sans font-extrabold text-white tracking-tight leading-none mb-2">
+              20% OFF
+            </div>
+            <p class="text-xs text-white/90 mb-5">
+              All-in-one custom packaging
+            </p>
+            <button type="button" onclick="openSampleKitModal()"
+                    class="text-left font-serif text-2xl sm:text-[30px] text-white leading-[1.15] hover:underline cursor-pointer">
+              Try Before<br>You Buy
+            </button>
+          </div>
+
+          <!-- Right Packaging Duo Display -->
+          <div class="relative z-10 w-[44%] h-44 sm:h-48 flex items-center justify-end gap-2">
+            <div class="w-28 sm:w-32 h-36 sm:h-40 rounded-xl overflow-hidden shadow-2xl border-2 border-white/30 bg-white -rotate-3 translate-y-2 z-20">
+              <img src="assets/hero_gift_luxury.jpg" alt="Custom mailer and sample box" class="w-full h-full object-cover" />
+            </div>
+            <div class="w-28 sm:w-32 h-40 sm:h-44 rounded-xl overflow-hidden shadow-2xl border-2 border-white/30 bg-white rotate-3 -translate-x-2 z-10">
+              <img src="assets/why_choose_packaging_suite.jpg" alt="All-in-one branded packaging kit" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- POPULAR PRINT PRODUCTS SECTION             -->
+  <!-- ========================================== -->
+  <section id="popular-print-products" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+
+    <!-- Header Row -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-9">
+      <h2 class="text-3xl sm:text-[36px] font-serif text-slate-900 tracking-tight">
+        Popular products
+      </h2>
+
+      <div class="flex flex-wrap items-center gap-7 sm:gap-9">
+        <div id="popular-tabs" class="flex items-center gap-7 sm:gap-9 text-[13px] sm:text-[14px] font-sans font-semibold uppercase tracking-wide">
+          <button type="button" data-pop-tab="best-seller" onclick="switchPopularTab('best-seller')"
+                  class="pop-tab-btn text-slate-900 transition-colors cursor-pointer">
+            BEST SELLER
+          </button>
+          <button type="button" data-pop-tab="new-arrivals" onclick="switchPopularTab('new-arrivals')"
+                  class="pop-tab-btn text-slate-400 hover:text-slate-900 transition-colors cursor-pointer">
+            NEW ARRIVALS
+          </button>
+          <button type="button" data-pop-tab="top-seller" onclick="switchPopularTab('top-seller')"
+                  class="pop-tab-btn text-slate-400 hover:text-slate-900 transition-colors cursor-pointer">
+            TOP SELLER
+          </button>
+        </div>
+
+        <a href="products.html"
+           class="inline-flex items-center gap-1.5 bg-[#2563eb] hover:bg-blue-700 text-white text-[11px] font-sans font-bold uppercase tracking-wider px-5 py-2.5 rounded-md shadow-sm transition-colors">
+          <span>SEE ALL SHOP</span>
+          <span aria-hidden="true">&rsaquo;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4-Column Product Grid -->
+    <div id="popular-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Populated dynamically -->
+    </div>
+
+  </section>
+
+  <!-- ========================================== -->
+  <!-- PACKAGING PROCESS SECTION                  -->
+  <!-- ========================================== -->
+  <section id="packaging-process" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+
+    <!-- Section Header -->
+    <div>
+      <p class="text-[11px] sm:text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#1D5BF9] mb-3">
+        PACKAGING PROCESS
+      </p>
+      <h2 class="text-3xl sm:text-[40px] font-serif text-slate-900 leading-[1.16] tracking-tight max-w-2xl">
+        A greener, meaner eco-friendly<br class="hidden sm:inline"> packaging that speaks results.
+      </h2>
+    </div>
+
+    <!-- 4-Column Results & Testimonial Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mt-10">
+
+      <!-- Card 1: 60% Carbon Footprint -->
+      <div class="process-card bg-white rounded-xl border border-slate-200/85 p-7 sm:p-8 flex flex-col justify-between min-h-[296px] hover:border-blue-200 hover:shadow-md transition-all">
+        <div>
+          <div class="process-counter tabular-nums text-[42px] sm:text-[46px] font-sans font-bold text-[#1D5BF9] leading-none tracking-tight mb-4" data-count-target="60" data-count-suffix="%">
+            60%
+          </div>
+          <p class="text-[13.5px] leading-[1.6] text-slate-600">
+            Reduction in your overall carbon footprint by lowering emissions.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <svg class="w-[68px] h-[68px]" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="#2A346E"/>
+            <path d="M18 24C21 15 31 10 42 11C55 12 66 21 68 34" stroke="#394689" stroke-width="4" stroke-linecap="round"/>
+            <!-- Green footprint sole -->
+            <path d="M33.5 34C27.5 35.5 24 41.5 25.5 49.5C26.5 55 29.5 63.5 35.5 64C40.5 64.5 42 59.5 41.5 54C41 48.5 44 45 45 40.5C46 35.5 40.5 32.2 33.5 34Z" fill="#52C443"/>
+            <path d="M35.5 64C39.8 64.2 41.8 60 41.4 54.5C38.5 54 36.2 51.8 35.8 49.2C32.5 50.8 30.2 58 35.5 64Z" fill="#3FA634"/>
+            <!-- Footprint toes -->
+            <ellipse cx="26" cy="29.5" rx="2.6" ry="3.4" transform="rotate(-18 26 29.5)" fill="#52C443"/>
+            <ellipse cx="31.5" cy="26.5" rx="2.7" ry="3.7" transform="rotate(-8 31.5 26.5)" fill="#52C443"/>
+            <ellipse cx="37.5" cy="26" rx="2.7" ry="3.7" transform="rotate(4 37.5 26)" fill="#52C443"/>
+            <ellipse cx="43.5" cy="27.8" rx="2.8" ry="3.8" transform="rotate(14 43.5 27.8)" fill="#52C443"/>
+            <ellipse cx="50" cy="31.8" rx="3.5" ry="4.6" transform="rotate(24 50 31.8)" fill="#52C443"/>
+            <!-- CO2 white cloud -->
+            <path d="M39 58C35.8 58 33.2 55.5 33.2 52.4C33.2 49.8 35.1 47.6 37.5 47C38.6 43 42.2 40.2 46.5 40.2C51.5 40.2 55.6 44 55.9 48.9C58.5 49.6 60.4 51.9 60.4 54.7C60.4 58 57.7 60.6 54.4 60.6H40.2C39.8 60.6 39.4 59.5 39 58Z" fill="#FFFFFF"/>
+            <text x="46.8" y="54.5" text-anchor="middle" fill="#2A346E" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800">CO<tspan dy="1.8" font-size="6">2</tspan></text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 2: 25% Lower Shipping Cost -->
+      <div class="process-card bg-white rounded-xl border border-slate-200/85 p-7 sm:p-8 flex flex-col justify-between min-h-[296px] hover:border-blue-200 hover:shadow-md transition-all">
+        <div>
+          <div class="process-counter tabular-nums text-[42px] sm:text-[46px] font-sans font-bold text-[#1D5BF9] leading-none tracking-tight mb-4" data-count-target="25" data-count-suffix="%">
+            25%
+          </div>
+          <p class="text-[13.5px] leading-[1.6] text-slate-600">
+            Lower shipping cost from material reduction and other optimizations.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <svg class="w-[68px] h-[68px]" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <clipPath id="truckCircleClip">
+                <circle cx="40" cy="40" r="35"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#truckCircleClip)">
+              <circle cx="40" cy="40" r="35" fill="#F1F7F4"/>
+              <path d="M2 52C16 46 38 45 78 52V78H2V52Z" fill="#4ADE80"/>
+              <!-- Truck cargo box -->
+              <rect x="9" y="25" width="38" height="28" rx="3" fill="#EC4899"/>
+              <rect x="9" y="25" width="38" height="5" rx="1.5" fill="#F472B6"/>
+              <text x="27.5" y="42.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.4">FREE</text>
+              <!-- Truck cab -->
+              <path d="M47 32H59.5C61.8 32 63.8 33.4 64.6 35.5L67.8 43.2C68.3 44.3 68.5 45.4 68.5 46.6V53H47V32Z" fill="#FACC15"/>
+              <path d="M50 35H59.2C60.6 35 61.8 35.9 62.3 37.2L64.1 42H50V35Z" fill="#7DD3FC"/>
+              <!-- Undercarriage & Bumper -->
+              <rect x="11" y="51" width="58" height="4" rx="2" fill="#334155"/>
+              <!-- Wheels -->
+              <circle cx="24" cy="56" r="6.8" fill="#1E293B"/>
+              <circle cx="24" cy="56" r="3" fill="#E2E8F0"/>
+              <circle cx="56" cy="56" r="6.8" fill="#1E293B"/>
+              <circle cx="56" cy="56" r="3" fill="#E2E8F0"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 3: 40% Increase in Sales -->
+      <div class="process-card bg-white rounded-xl border border-slate-200/85 p-7 sm:p-8 flex flex-col justify-between min-h-[296px] hover:border-blue-200 hover:shadow-md transition-all">
+        <div>
+          <div class="process-counter tabular-nums text-[42px] sm:text-[46px] font-sans font-bold text-[#1D5BF9] leading-none tracking-tight mb-4" data-count-target="40" data-count-suffix="%">
+            40%
+          </div>
+          <p class="text-[13.5px] leading-[1.6] text-slate-600">
+            Increase in sales due to growing consumer demands.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <svg class="w-[68px] h-[68px]" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="40" cy="40" r="35" fill="#27B9F7"/>
+            <!-- Confetti accents -->
+            <circle cx="23" cy="21" r="2.2" fill="#FFFFFF" fill-opacity="0.85"/>
+            <rect x="36" y="13" width="6" height="2.6" rx="1.3" transform="rotate(-25 36 13)" fill="#EC4899"/>
+            <rect x="55" y="21" width="5.5" height="2.6" rx="1.3" transform="rotate(30 55 21)" fill="#FDE047"/>
+            <circle cx="62" cy="48" r="2.3" fill="#FFFFFF" fill-opacity="0.85"/>
+            <!-- Back Yellow Price Tag -->
+            <g transform="rotate(-28 29 47)">
+              <rect x="13" y="34" width="32" height="24" rx="4" fill="#FDE047"/>
+              <circle cx="19.5" cy="46" r="2.4" fill="#27B9F7"/>
+              <path d="M26 42H38M26 48H35" stroke="#EAB308" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <!-- Front % Tag -->
+            <g transform="rotate(14 48 45)">
+              <path d="M35 24H57C59.2 24 61 25.8 61 28V56L48 63L35 56V24Z" fill="#FFFFFF"/>
+              <path d="M48 24H57C59.2 24 61 25.8 61 28V56L48 63V24Z" fill="#E0F2FE"/>
+              <circle cx="48" cy="31" r="2.6" fill="#27B9F7"/>
+              <!-- Pink tag ribbon -->
+              <path d="M48 30C49 23 53 18 57 17" stroke="#EC4899" stroke-width="2.6" stroke-linecap="round"/>
+              <text x="48" y="51.5" text-anchor="middle" fill="#1E3A8A" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800">%</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 4: Blue Testimonial Card -->
+      <div class="process-card bg-[#1652F0] rounded-xl p-7 sm:p-8 text-white relative overflow-hidden flex flex-col justify-between min-h-[296px] shadow-sm">
+        <!-- Oversized subtle quote watermark -->
+        <svg class="absolute -top-2 right-4 w-28 h-24 text-[#0D41CA] opacity-65 pointer-events-none select-none" viewBox="0 0 120 96" fill="currentColor" aria-hidden="true">
+          <path d="M34 12C18.5 12 8 23.2 8 38.5C8 52.8 18.2 62.5 31.8 62.5C35.2 62.5 38.2 61.9 40.4 60.8C38.6 71.2 31.4 79.4 20.5 83.2L24.8 92C41.8 86.2 54 71.8 54 47.5V38.5C54 22.8 45.8 12 34 12ZM88 12C72.5 12 62 23.2 62 38.5C62 52.8 72.2 62.5 85.8 62.5C89.2 62.5 92.2 61.9 94.4 60.8C92.6 71.2 85.4 79.4 74.5 83.2L78.8 92C95.8 86.2 108 71.8 108 47.5V38.5C108 22.8 99.8 12 88 12Z"/>
+        </svg>
+
+        <blockquote class="relative z-10 text-[16px] sm:text-[17px] font-sans font-semibold leading-[1.45] text-white">
+          &ldquo;Our brand had a mission to deliver 100% sustainable packaging to match our products, and Demo Site effortlessly helped us!&rdquo;
+        </blockquote>
+
+        <div class="relative z-10 mt-6">
+          <div class="inline-flex items-center gap-1.5 text-[12px] font-sans font-bold text-white">
+            <span>Allie Stauss</span>
+            <svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" fill="#FFFFFF"/>
+              <path d="M5 8.1L7 10.1L11.2 5.9" stroke="#1652F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="text-[11px] font-sans text-blue-100/85 mt-0.5">
+            Ceo &amp; Founder
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- TESTIMONIALS / CUSTOMER REVIEWS SECTION    -->
+  <!-- ========================================== -->
+  <section id="testimonials" class="py-14 sm:py-20 bg-white overflow-hidden">
+
+    <!-- Centered Header -->
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center mb-11">
+      <div class="text-3xl sm:text-[42px] font-serif text-[#1D5BF9] leading-[1.15] tracking-tight">
+        Testimonials.
+      </div>
+      <h2 class="text-3xl sm:text-[42px] font-serif text-slate-900 leading-[1.15] tracking-tight">
+        See what our customers say
+      </h2>
+      <p class="text-[13px] sm:text-[13.5px] font-sans text-slate-600 mt-3">
+        Don&rsquo;t let what we say influence you, take it from our customers!
+      </p>
+      <button type="button" id="toggle-reviews-btn" onclick="toggleAllReviewsView()"
+              class="inline-flex items-center gap-1 text-[11px] font-sans font-bold uppercase tracking-wider text-[#1D5BF9] hover:text-blue-700 mt-5 transition-colors cursor-pointer">
+        <span id="toggle-reviews-label">SEE ALL REVIEWS</span>
+        <span aria-hidden="true">&rsaquo;</span>
+      </button>
+    </div>
+
+    <!-- Continuous Auto-Rotating Showcase Strip -->
+    <div id="testimonials-track" class="w-full overflow-hidden">
+      <div id="testimonials-row" class="testimonials-marquee items-stretch pb-2">
+
+        <!-- Review 1: Aaron Probert -->
+        <article class="testimonial-card bg-white rounded-xl border border-slate-200/85 p-7 flex flex-col justify-between w-[305px] sm:w-[320px] shrink-0 min-h-[340px]">
+          <div>
+            <div class="flex items-center gap-0.5 text-[#FBBF24]" aria-label="5 out of 5 stars">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+            </div>
+            <h3 class="font-serif text-[19px] sm:text-[20px] text-slate-900 leading-snug mt-3.5 mb-3">
+              Great products and service
+            </h3>
+            <p class="font-sans text-[13px] text-slate-600 leading-[1.65]">
+              High-quality products and content on the sustainable value chain. Looking forward to building healthy and lasting business with you. Do u offer samples?
+            </p>
+          </div>
+          <div class="flex items-center gap-3.5 mt-6 pt-1">
+            <img src="assets/avatar_aaron.svg" alt="Aaron Probert" class="w-[52px] h-[52px] rounded-full object-cover shrink-0 bg-slate-100" />
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 text-[12.5px] font-sans font-bold text-slate-900">
+                <span>Aaron Probert</span>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1D5BF9"/><path d="M5 8.1L7 10.1L11.2 5.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="text-[11.5px] font-sans text-slate-500 mt-0.5">Co-General Manager</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 2: Christopher Feran -->
+        <article class="testimonial-card bg-white rounded-xl border border-slate-200/85 p-7 flex flex-col justify-between w-[305px] sm:w-[320px] shrink-0 min-h-[340px]">
+          <div>
+            <div class="flex items-center gap-0.5 text-[#FBBF24]" aria-label="5 out of 5 stars">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+            </div>
+            <h3 class="font-serif text-[19px] sm:text-[20px] text-slate-900 leading-snug mt-3.5 mb-3">
+              Great quality of products
+            </h3>
+            <p class="font-sans text-[13px] text-slate-600 leading-[1.65]">
+              Great products, attention to detail, service and quality. The variety of products and variances of products offered is pretty big as well so you will definitely be able to find the right product for you!
+            </p>
+          </div>
+          <div class="flex items-center gap-3.5 mt-6 pt-1">
+            <img src="assets/avatar_christopher.jpg" alt="Christopher Feran" class="w-[52px] h-[52px] rounded-full object-cover shrink-0 bg-slate-100" />
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 text-[12.5px] font-sans font-bold text-slate-900">
+                <span>Christopher Feran</span>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1D5BF9"/><path d="M5 8.1L7 10.1L11.2 5.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="text-[11.5px] font-sans text-slate-500 mt-0.5">Assistant Manager</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 3: Rabea Holzfurtner -->
+        <article class="testimonial-card bg-white rounded-xl border border-slate-200/85 p-7 flex flex-col justify-between w-[305px] sm:w-[320px] shrink-0 min-h-[340px]">
+          <div>
+            <div class="flex items-center gap-0.5 text-[#FBBF24]" aria-label="5 out of 5 stars">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+            </div>
+            <h3 class="font-serif text-[19px] sm:text-[20px] text-slate-900 leading-snug mt-3.5 mb-3">
+              Great quality of products
+            </h3>
+            <p class="font-sans text-[13px] text-slate-600 leading-[1.65]">
+              Great expertise, innovation and quality focused. The team at Demo Site are really supportive and efficient, providing excellent solutions and quality packaging.
+            </p>
+          </div>
+          <div class="flex items-center gap-3.5 mt-6 pt-1">
+            <img src="assets/avatar_rabea.jpg" alt="Rabea Holzfurtner" class="w-[52px] h-[52px] rounded-full object-cover shrink-0 bg-slate-100" />
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 text-[12.5px] font-sans font-bold text-slate-900">
+                <span>Rabea Holzfurtner</span>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1D5BF9"/><path d="M5 8.1L7 10.1L11.2 5.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="text-[11.5px] font-sans text-slate-500 mt-0.5">Assistant Manager</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 4: Allie Stauss -->
+        <article class="testimonial-card bg-white rounded-xl border border-slate-200/85 p-7 flex flex-col justify-between w-[305px] sm:w-[320px] shrink-0 min-h-[340px]">
+          <div>
+            <div class="flex items-center gap-0.5 text-[#FBBF24]" aria-label="5 out of 5 stars">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+            </div>
+            <h3 class="font-serif text-[19px] sm:text-[20px] text-slate-900 leading-snug mt-3.5 mb-3">
+              High-quality products
+            </h3>
+            <p class="font-sans text-[13px] text-slate-600 leading-[1.65]">
+              High-quality products, accurate production timelines, clear expectations. We&rsquo;ve had great experiences working with Demo Site and recommend them for custom packaging needs.
+            </p>
+          </div>
+          <div class="flex items-center gap-3.5 mt-6 pt-1">
+            <img src="assets/avatar_allie.jpg" alt="Allie Stauss" class="w-[52px] h-[52px] rounded-full object-cover shrink-0 bg-slate-100" />
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 text-[12.5px] font-sans font-bold text-slate-900">
+                <span>Allie Stauss</span>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1D5BF9"/><path d="M5 8.1L7 10.1L11.2 5.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="text-[11.5px] font-sans text-slate-500 mt-0.5">Co-General Manager</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 5: Daniel H -->
+        <article class="testimonial-card bg-white rounded-xl border border-slate-200/85 p-7 flex flex-col justify-between w-[305px] sm:w-[320px] shrink-0 min-h-[340px]">
+          <div>
+            <div class="flex items-center gap-0.5 text-[#FBBF24]" aria-label="5 out of 5 stars">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.172c.969 0 1.371 1.24.588 1.81l-3.375 2.453a1 1 0 00-.364 1.118l1.289 3.966c.3.922-.755 1.688-1.54 1.118l-3.375-2.453a1 1 0 00-1.175 0l-3.375 2.453c-.784.57-1.838-.196-1.539-1.118l1.288-3.966a1 1 0 00-.363-1.118L2.049 9.394c-.783-.57-.38-1.81.588-1.81h4.172a1 1 0 00.95-.69l1.29-3.967z"/></svg>
+            </div>
+            <h3 class="font-serif text-[19px] sm:text-[20px] text-slate-900 leading-snug mt-3.5 mb-3">
+              Good quality materials, high...
+            </h3>
+            <p class="font-sans text-[13px] text-slate-600 leading-[1.65]">
+              I worked with Stella for our custom packaging and she was incredibly helpful! Samples of the packaging came really fast and the process was overall seamless.
+            </p>
+          </div>
+          <div class="flex items-center gap-3.5 mt-6 pt-1">
+            <img src="assets/avatar_daniel.svg" alt="Daniel H" class="w-[52px] h-[52px] rounded-full object-cover shrink-0 bg-slate-100" />
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 text-[12.5px] font-sans font-bold text-slate-900">
+                <span>Daniel H</span>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1D5BF9"/><path d="M5 8.1L7 10.1L11.2 5.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="text-[11.5px] font-sans text-slate-500 mt-0.5">Co-General Manager</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ========================================== -->
+  <!-- HELP CENTER / FAQ ACCORDION SECTION        -->
+  <!-- ========================================== -->
+  <section id="help-center" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+      <!-- Left Column: Heading, Description & Expert Contact -->
+      <div class="lg:col-span-5 help-left">
+        <div class="text-3xl sm:text-[42px] font-serif text-[#1D5BF9] leading-[1.15] tracking-tight">
+          Help center.
+        </div>
+        <h2 class="text-3xl sm:text-[42px] font-serif text-slate-900 leading-[1.15] tracking-tight">
+          Find an answer to all your questions below.
+        </h2>
+        <p class="text-[13.5px] sm:text-[14px] font-sans text-slate-600 leading-[1.6] mt-4 max-w-md">
+          Quick answers to questions you may have. Can&rsquo;t find what you&rsquo;re looking for? Check out our full documentation.
+        </p>
+
+        <!-- Expert Callout -->
+        <div class="flex items-center gap-4 mt-8">
+          <img src="assets/avatar_expert.svg" alt="Packaging Expert" class="w-[54px] h-[54px] rounded-full object-cover shrink-0 bg-amber-50" />
+          <div>
+            <div class="text-[12px] font-sans font-bold text-slate-900">
+              Have other questions for us?
+            </div>
+            <button type="button" onclick="openSampleKitModal()"
+                    class="inline-flex items-center gap-1 text-[11px] font-sans font-bold uppercase tracking-wider text-[#1D5BF9] hover:text-blue-700 mt-1 transition-colors cursor-pointer">
+              <span>ASK OUR EXPERTS DIRECTLY</span>
+              <span aria-hidden="true">&rsaquo;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive FAQ Accordion -->
+      <div class="lg:col-span-7 space-y-3.5" id="faq-accordion">
+
+        <!-- FAQ 1 (Expanded by default) -->
+        <div class="faq-item is-open bg-[#EBF0FF] rounded-xl overflow-hidden transition-colors">
+          <button type="button" onclick="toggleFaqItem(this)" aria-expanded="true"
+                  class="w-full px-6 py-4 sm:py-[18px] flex items-center justify-between gap-4 text-left cursor-pointer">
+            <span class="font-serif text-[17px] sm:text-[18px] text-slate-900 leading-snug">
+              Can I place an order over the phone?
+            </span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-[#1D5BF9] text-white flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </button>
+          <div class="faq-collapse" aria-hidden="false">
+            <div class="faq-collapse-inner">
+              <div class="faq-answer-text px-6 pb-5 pt-0 text-[12.5px] sm:text-[13px] font-sans text-slate-600 leading-[1.65]">
+                We only accept online orders however if you have any enquiries or issues with placing an order give us a call and we will make sure that a member of our team will walk you through the whole process.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-[#EBF0FF] rounded-xl overflow-hidden transition-colors">
+          <button type="button" onclick="toggleFaqItem(this)" aria-expanded="false"
+                  class="w-full px-6 py-4 sm:py-[18px] flex items-center justify-between gap-4 text-left cursor-pointer">
+            <span class="font-serif text-[17px] sm:text-[18px] text-slate-900 leading-snug">
+              Where are your printing shops located?
+            </span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-[#1D5BF9] text-white flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </button>
+          <div class="faq-collapse" aria-hidden="true">
+            <div class="faq-collapse-inner">
+              <div class="faq-answer-text px-6 pb-5 pt-0 text-[12.5px] sm:text-[13px] font-sans text-slate-600 leading-[1.65]">
+                Our primary production facility is located in Midtown Manhattan, New York City, supported by nationwide fulfillment partners to ensure rapid turnaround and reliable delivery across the US.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-[#EBF0FF] rounded-xl overflow-hidden transition-colors">
+          <button type="button" onclick="toggleFaqItem(this)" aria-expanded="false"
+                  class="w-full px-6 py-4 sm:py-[18px] flex items-center justify-between gap-4 text-left cursor-pointer">
+            <span class="font-serif text-[17px] sm:text-[18px] text-slate-900 leading-snug">
+              What payment methods do you offer?
+            </span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-[#1D5BF9] text-white flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </button>
+          <div class="faq-collapse" aria-hidden="true">
+            <div class="faq-collapse-inner">
+              <div class="faq-answer-text px-6 pb-5 pt-0 text-[12.5px] sm:text-[13px] font-sans text-slate-600 leading-[1.65]">
+                We accept all major credit and debit cards (Visa, Mastercard, American Express), ACH bank transfers, Apple Pay, and approved corporate net-30 invoicing for recurring enterprise accounts.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-[#EBF0FF] rounded-xl overflow-hidden transition-colors">
+          <button type="button" onclick="toggleFaqItem(this)" aria-expanded="false"
+                  class="w-full px-6 py-4 sm:py-[18px] flex items-center justify-between gap-4 text-left cursor-pointer">
+            <span class="font-serif text-[17px] sm:text-[18px] text-slate-900 leading-snug">
+              When will I receive an invoice?
+            </span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-[#1D5BF9] text-white flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </button>
+          <div class="faq-collapse" aria-hidden="true">
+            <div class="faq-collapse-inner">
+              <div class="faq-answer-text px-6 pb-5 pt-0 text-[12.5px] sm:text-[13px] font-sans text-slate-600 leading-[1.65]">
+                A digital GST-ready invoice is automatically sent to your email immediately after your order is confirmed, and additional copies are available anytime from our billing support team.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item bg-[#EBF0FF] rounded-xl overflow-hidden transition-colors">
+          <button type="button" onclick="toggleFaqItem(this)" aria-expanded="false"
+                  class="w-full px-6 py-4 sm:py-[18px] flex items-center justify-between gap-4 text-left cursor-pointer">
+            <span class="font-serif text-[17px] sm:text-[18px] text-slate-900 leading-snug">
+              Do I need to send proofs or sample files?
+            </span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-[#1D5BF9] text-white flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </button>
+          <div class="faq-collapse" aria-hidden="true">
+            <div class="faq-collapse-inner">
+              <div class="faq-answer-text px-6 pb-5 pt-0 text-[12.5px] sm:text-[13px] font-sans text-slate-600 leading-[1.65]">
+                Print-ready vector dielines (PDF, AI, or EPS) are ideal, though our pre-press designers also inspect every file and send you a complimentary digital 3D proof for approval prior to printing.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- SAMPLE KIT MODAL                           -->
+  <!-- ========================================== -->
+  <div id="sampleKitModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Close Button -->
+      <button onclick="closeSampleKitModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-2 rounded-full hover:bg-slate-100 transition-colors">
+        ✕
+      </button>
+
+      <span class="text-xs font-mono font-bold text-pink-600 uppercase tracking-widest">Complimentary Package</span>
+      <h3 class="text-2xl font-serif text-slate-900 mt-1 mb-2">Request a Free NYC Sample Kit</h3>
+      <p class="text-slate-600 text-xs mb-6">
+        We'll courier a curated box containing real samples of corrugated boards, rigid boxes, pouch laminates, and all foil finishes.
+      </p>
+
+      <form id="sampleForm" onsubmit="submitSampleRequest(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-slate-700 mb-1">Your Full Name</label>
+          <input type="text" id="sample-name" required placeholder="Alex Morgan" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-mono text-slate-700 mb-1">Work Email</label>
+            <input type="email" id="sample-email" required placeholder="alex@brand.com" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-700 mb-1">Brand / Company</label>
+            <input type="text" id="sample-company" placeholder="Acme Goods NYC" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono text-slate-700 mb-1">Delivery Address (Street, City, Zip)</label>
+          <input type="text" id="sample-address" required placeholder="123 Broadway, Suite 400, New York, NY 10001" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono text-slate-700 mb-1">Packaging Styles You Need</label>
+          <select id="sample-style" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600">
+            <option>All Styles (Complete Kit + Finishes Swatchbook)</option>
+            <option>E-Commerce Mailers &amp; Shipping Boxes</option>
+            <option>Luxury Rigid Gift &amp; Setup Boxes</option>
+            <option>Food, Bakery &amp; Snack Packaging</option>
+            <option>Flexible Barrier Pouches &amp; Coffee Bags</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all mt-4">
+          Dispatch My Free Sample Kit &rarr;
+        </button>
+      </form>
+
+      <div id="sampleSuccess" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs text-center font-mono font-medium">
+        ✓ Sample kit dispatched! Tracking link will be sent to your email.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Category Toast Notification -->
+  <div id="category-toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 transition-opacity duration-300 bg-slate-900 text-white text-xs font-mono px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- FOOTER (Matched to Hero Section & Font)    -->
+  <!-- ========================================== -->
+  <footer class="bg-[#050508] text-white relative overflow-hidden border-t border-white/10 pt-16 pb-10 px-4 sm:px-6 lg:px-8 font-sans">
+    <!-- Subtle Hero-Matched Ambient Glow & Noise Layer -->
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: radial-gradient(ellipse at 85% 0%, rgba(39, 87, 255, 0.24), transparent 55%), radial-gradient(ellipse at 12% 100%, rgba(192, 38, 211, 0.16), transparent 55%);"></div>
+    <div class="noise-layer"></div>
+
+    <!-- Top Hero-Style CTA Strip -->
+    <div class="relative z-10 max-w-7xl mx-auto pb-12 mb-12 border-b border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div>
+        <span class="eyebrow-pill inline-block mb-4">DIRECT SOURCING. BETTER PRICING.</span>
+        <h2 class="hero-headline text-2xl sm:text-4xl text-white tracking-normal leading-[1.16]">
+          Source custom gifts &amp; <span class="highlight-blue">branded packaging</span>
+        </h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-3.5">
+        <button type="button" onclick="openSampleKitModal()"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-sans font-semibold text-white bg-[#2757ff] hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/30 cursor-pointer">
+          <span>Request Sample Kit</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <a href="products.html"
+           class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-sans font-medium text-white bg-white/5 hover:bg-white/10 border border-white/20 hover:border-white/35 transition-all">
+          Browse All Products
+        </a>
+      </div>
+    </div>
+
+    <!-- 4-Column Footer Grid -->
+    <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Col 1: Brand & Website Summary -->
+      <div class="space-y-4">
+        <a href="#hero-section" class="inline-flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#ff4a5d] flex items-center justify-center shadow-sm shadow-[#ff4a5d]/25 shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+            </svg>
+          </span>
+          <span class="font-sans font-extrabold text-[22px] tracking-tight text-white">Demo Site</span>
+        </a>
+        <p class="text-[13.5px] font-sans font-normal text-gray-300 leading-relaxed">
+          Your one-stop solution for custom gifts, corporate hampers, and sustainable branded packaging — sourced directly from 200+ vetted manufacturers across India &amp; China at competitive wholesale prices.
+        </p>
+        <span class="inline-block text-[11px] font-sans font-semibold uppercase tracking-[0.14em] text-[#ff4a5d]">
+          200+ Manufacturing Partners
+        </span>
+      </div>
+
+      <!-- Col 2: Gift Services (exact categories from site) -->
+      <div>
+        <h4 class="hero-headline text-[19px] text-white mb-4">Gift Services</h4>
+        <ul class="text-[13.5px] font-sans font-normal text-gray-300 space-y-2.5">
+          <li><a href="products.html?category=Kids%27+Gifts" class="hover:text-white transition-colors">Kids&rsquo; Gifts</a></li>
+          <li><a href="products.html?category=Wedding+Gifts" class="hover:text-white transition-colors">Wedding Gifts</a></li>
+          <li><a href="products.html?category=Guest+Gift+Hampers" class="hover:text-white transition-colors">Guest Gift Hampers</a></li>
+          <li><a href="products.html?category=Festive+Gifts" class="hover:text-white transition-colors">Festive Gifts</a></li>
+          <li><a href="products.html?category=Promotional+Products" class="hover:text-white transition-colors">Promotional Products</a></li>
+          <li><a href="products.html?category=Personalized+Gifts" class="hover:text-white transition-colors">Personalized Gifts</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Packaging & Sourcing (exact categories from site) -->
+      <div>
+        <h4 class="hero-headline text-[19px] text-white mb-4">Packaging &amp; Sourcing</h4>
+        <ul class="text-[13.5px] font-sans font-normal text-gray-300 space-y-2.5">
+          <li><a href="products.html?category=Custom+Packaging" class="hover:text-white transition-colors">Custom Packaging</a></li>
+          <li><a href="products.html?category=Branded+Packaging" class="hover:text-white transition-colors">Branded Packaging</a></li>
+          <li><a href="products.html?category=Food+Packaging" class="hover:text-white transition-colors">Food Packaging</a></li>
+          <li><a href="products.html?category=Coffee+Cups" class="hover:text-white transition-colors">Coffee Cups</a></li>
+          <li><a href="products.html?category=Custom+Sourcing" class="hover:text-white transition-colors">Custom Sourcing</a></li>
+          <li><a href="products.html?category=Custom+Printing+%26+Branding" class="hover:text-white transition-colors">Custom Printing &amp; Branding</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Explore Sections & Help -->
+      <div>
+        <h4 class="hero-headline text-[19px] text-white mb-4">Explore &amp; Support</h4>
+        <ul class="text-[13.5px] font-sans font-normal text-gray-300 space-y-2.5">
+          <li><a href="#why-choose-us" class="hover:text-white transition-colors">Why Choose Demo Site</a></li>
+          <li><a href="#shopping-categories" class="hover:text-white transition-colors">Shopping by Categories</a></li>
+          <li><a href="#popular-print-products" class="hover:text-white transition-colors">Popular Products</a></li>
+          <li><a href="#packaging-process" class="hover:text-white transition-colors">Eco Packaging Process</a></li>
+          <li><a href="#testimonials" class="hover:text-white transition-colors">Customer Testimonials</a></li>
+          <li><a href="#help-center" class="hover:text-white transition-colors">Help Center &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Legal Row -->
+    <div class="relative z-10 max-w-7xl mx-auto border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-sans font-normal text-gray-400">
+      <span>&copy; 2026 Demo Site &bull; Direct Sourcing. Better Pricing. &bull; All Rights Reserved.</span>
+      <span>100% Sustainable Packaging &bull; Direct India &amp; China Imports &bull; Wholesale Fulfillment</span>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT: MODAL, SCROLL & TYPEWRITER     -->
+  <!-- ========================================== -->
+  <script>
+    // Toast helper
+    function showToast(text) {
+      const toast = document.getElementById('category-toast');
+      const toastText = document.getElementById('toast-text');
+      if (!toast || !toastText) return;
+      toastText.innerText = text;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 3500);
+    }
+
+    // Category filter notification
+    function selectCategory(tag, title) {
+      showToast(`Selected: ${tag} (${title})`);
+      const target = document.getElementById('promo-banners') || document.getElementById('categories');
+      if (target) {
+        setTimeout(() => {
+          if (window.bocpakLenis) window.bocpakLenis.scrollTo(target, { offset: -84, duration: 1.2 });
+          else target.scrollIntoView({ behavior: 'smooth' });
+        }, 300);
+      }
+    }
+
+    // Modal helpers
+    function openSampleKitModal() {
+      document.getElementById('sampleKitModal').classList.remove('hidden');
+      if (window.bocpakLenis) window.bocpakLenis.stop();
+    }
+    function closeSampleKitModal() {
+      document.getElementById('sampleKitModal').classList.add('hidden');
+      if (window.bocpakLenis) window.bocpakLenis.start();
+    }
+
+    // Handle Sample Request
+    async function submitSampleRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById('sample-name').value;
+      const email = document.getElementById('sample-email').value;
+      const company = document.getElementById('sample-company').value;
+      const address = document.getElementById('sample-address').value;
+      const style = document.getElementById('sample-style').value;
+
+      try {
+        const res = await fetch('/api/request-samples', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, company, address, boxStyles: style })
+        });
+        const data = await res.json();
+        document.getElementById('sampleForm').classList.add('hidden');
+        const successDiv = document.getElementById('sampleSuccess');
+        successDiv.innerText = data.message || '✓ Sample kit dispatched! Tracking link will be sent to your email.';
+        successDiv.classList.remove('hidden');
+        setTimeout(() => {
+          closeSampleKitModal();
+          document.getElementById('sampleForm').classList.remove('hidden');
+          successDiv.classList.add('hidden');
+        }, 4000);
+      } catch (err) {
+        alert('Thank you! Your NYC sample kit has been registered and is being prepared for dispatch.');
+        closeSampleKitModal();
+      }
+    }
+
+    // Smooth bottom-to-top GSAP ScrollTrigger reveal for Why Choose Us collage
+    function initWhyChooseScrollReveal() {
+      const grid = document.getElementById('why-collage-grid');
+      const cards = document.querySelectorAll('#why-collage-grid .reveal-up-card');
+      if (!grid || !cards.length) return;
+
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+        cards.forEach(c => {
+          c.style.opacity = '1';
+          c.style.transform = 'none';
+        });
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // Staggered silk bottom-to-top entrance when scrolling down into the collage
+        gsap.fromTo(cards,
+          { y: 72, opacity: 0, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 1.1,
+            stagger: 0.12,
+            ease: 'expo.out',
+            force3D: true,
+            scrollTrigger: {
+              trigger: grid,
+              start: 'top 90%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+
+        // Continuous damped upward parallax glide synced with scroll wheel
+        gsap.fromTo('.why-col-left',
+          { y: 24 },
+          {
+            y: -12,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: '#why-choose-us',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2
+            }
+          }
+        );
+
+        gsap.fromTo('.why-col-right',
+          { y: 40 },
+          {
+            y: -18,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: '#why-choose-us',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2
+            }
+          }
+        );
+
+        // First-scroll slide-in from left & right for #promo-banners cards
+        const promoSection = document.getElementById('promo-banners');
+        const promoLeft = document.querySelector('#promo-banners .promo-card-left');
+        const promoRightCards = document.querySelectorAll('#promo-banners .promo-card-right');
+        if (promoSection && promoLeft && promoRightCards.length) {
+          const promoTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: promoSection,
+              start: 'top 85%',
+              once: true
+            }
+          });
+          promoTl.fromTo(promoLeft,
+            { x: -80, opacity: 0, scale: 0.97 },
+            { x: 0, opacity: 1, scale: 1, duration: 1.05, ease: 'expo.out', force3D: true, clearProps: 'will-change' },
+            0
+          ).fromTo(promoRightCards,
+            { x: 80, opacity: 0, scale: 0.97 },
+            { x: 0, opacity: 1, scale: 1, duration: 1.05, stagger: 0.14, ease: 'expo.out', force3D: true, clearProps: 'will-change' },
+            0.08
+          );
+        }
+
+        // First-scroll staggered reveal & 1 -> target counter animation for #packaging-process
+        const processSection = document.getElementById('packaging-process');
+        const processCards = document.querySelectorAll('#packaging-process .process-card');
+        const processCounters = document.querySelectorAll('#packaging-process .process-counter');
+        if (processSection && processCards.length) {
+          processCounters.forEach((el) => {
+            el.textContent = `1${el.dataset.countSuffix || ''}`;
+          });
+
+          const processTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: processSection,
+              start: 'top 90%',
+              once: true
+            }
+          });
+
+          processTl.fromTo(processCards,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              stagger: 0.08,
+              ease: 'expo.out',
+              force3D: true
+            },
+            0
+          );
+
+          processCounters.forEach((el, idx) => {
+            const target = parseInt(el.dataset.countTarget || '0', 10);
+            const suffix = el.dataset.countSuffix || '';
+            const counterState = { val: 1 };
+            processTl.to(counterState, {
+              val: target,
+              duration: 1.5,
+              ease: 'power3.out',
+              onUpdate: () => {
+                el.textContent = `${Math.round(counterState.val)}${suffix}`;
+              }
+            }, idx * 0.08);
+          });
+        }
+
+        // First-scroll reveal for #testimonials track
+        const testimonialsSection = document.getElementById('testimonials');
+        const testimonialsTrack = document.getElementById('testimonials-track');
+        if (testimonialsSection && testimonialsTrack) {
+          gsap.fromTo(testimonialsTrack,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'expo.out',
+              force3D: true,
+              scrollTrigger: {
+                trigger: testimonialsSection,
+                start: 'top 90%',
+                once: true
+              }
+            }
+          );
+        }
+
+        // First-scroll reveal for #help-center
+        const helpSection = document.getElementById('help-center');
+        const faqItems = document.querySelectorAll('#help-center .faq-item');
+        if (helpSection && faqItems.length) {
+          gsap.fromTo(faqItems,
+            { y: 22, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              stagger: 0.08,
+              ease: 'expo.out',
+              force3D: true,
+              scrollTrigger: {
+                trigger: helpSection,
+                start: 'top 90%',
+                once: true
+              }
+            }
+          );
+        }
+      });
+
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+    }
+
+    function toggleFaqItem(btn) {
+      const item = btn.closest('.faq-item');
+      const collapse = item ? item.querySelector('.faq-collapse') : null;
+      if (!item || !collapse) return;
+
+      const isOpen = item.classList.contains('is-open');
+
+      // Smoothly collapse sibling items
+      document.querySelectorAll('#faq-accordion .faq-item').forEach((other) => {
+        if (other !== item) {
+          other.classList.remove('is-open');
+          const otherBtn = other.querySelector('button[aria-expanded]');
+          const otherCollapse = other.querySelector('.faq-collapse');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          if (otherCollapse) otherCollapse.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      item.classList.toggle('is-open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      collapse.setAttribute('aria-hidden', String(isOpen));
+    }
+
+    function initTestimonialsMarquee() {
+      const row = document.getElementById('testimonials-row');
+      if (!row || row.dataset.cloned === 'true') return;
+      const originals = Array.from(row.children);
+      originals.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.classList.add('testimonial-clone');
+        clone.setAttribute('aria-hidden', 'true');
+        row.appendChild(clone);
+      });
+      row.dataset.cloned = 'true';
+    }
+
+    function toggleAllReviewsView() {
+      const track = document.getElementById('testimonials-track');
+      const row = document.getElementById('testimonials-row');
+      const label = document.getElementById('toggle-reviews-label');
+      if (!track || !row || !label) return;
+      const isExpanded = row.dataset.expanded === 'true';
+      const clones = row.querySelectorAll('.testimonial-clone');
+      if (!isExpanded) {
+        row.dataset.expanded = 'true';
+        clones.forEach((c) => c.classList.add('hidden'));
+        track.classList.add('max-w-7xl', 'mx-auto', 'px-4', 'sm:px-6', 'lg:px-8');
+        row.classList.remove('testimonials-marquee');
+        row.classList.add('flex', 'flex-wrap', 'justify-center', 'gap-6', 'w-full', 'pb-2');
+        label.textContent = 'SHOW CAROUSEL VIEW';
+      } else {
+        row.dataset.expanded = 'false';
+        clones.forEach((c) => c.classList.remove('hidden'));
+        track.classList.remove('max-w-7xl', 'mx-auto', 'px-4', 'sm:px-6', 'lg:px-8');
+        row.classList.remove('flex', 'flex-wrap', 'justify-center', 'gap-6', 'w-full');
+        row.classList.add('testimonials-marquee');
+        label.textContent = 'SEE ALL REVIEWS';
+      }
+    }
+
+    // Popular Print Products showcase data & tab switcher
+    const POPULAR_PRINT_PRODUCTS = [
+      {
+        id: "vibrant-takeaway-food-suite",
+        title: "Custom Food & Takeaway Boxes",
+        desc: "Grease-resistant kraft and full-color foodservice packaging built for restaurants and bakeries.",
+        priceText: "$13.00",
+        image: "assets/hero_food_packaging.jpg",
+        rating: 5,
+        reviews: 15,
+        tabs: ["best-seller", "top-seller"]
+      },
+      {
+        id: "direct-custom-sourcing-program",
+        title: "Factory Custom Sourcing Kit",
+        desc: "Direct global manufacturing from vetted partners with custom tooling, QC, and landed freight.",
+        priceText: "$100.65",
+        image: "assets/why_choose_packaging_suite.jpg",
+        rating: 4,
+        reviews: 11,
+        tabs: ["best-seller", "top-seller"]
+      },
+      {
+        id: "custom-roll-labels-tapes",
+        title: "Custom Roll Labels & Tapes",
+        desc: "Die-cut sticker sheets, waterproof BOPP product roll labels, and printed kraft packing tape.",
+        priceText: "$5.50–$7.00",
+        discountBadge: "-11%",
+        image: "assets/hero_custom_labels.jpg",
+        rating: 5,
+        reviews: 17,
+        tabs: ["best-seller", "new-arrivals", "top-seller"]
+      },
+      {
+        id: "insulated-custom-coffee-cups",
+        title: "Double-Wall Coffee Cups",
+        desc: "Thermal insulated hot cups and crystal-clear cold tumblers with 360-degree wrap-around print.",
+        priceText: "$16.88",
+        cornerBadge: { text: "Hot", color: "bg-[#ff5b2e]" },
+        image: "assets/hero_coffee_cups.jpg",
+        rating: 5,
+        reviews: 12,
+        tabs: ["best-seller", "top-seller"]
+      },
+      {
+        id: "kids-bottle-stationery-gift-set",
+        title: "Kids Stationery & Bottle Set",
+        desc: "Carry-handle window gift box with bottle, pencil case, pencils, ruler, sharpener, and notebook.",
+        priceText: "$10.00",
+        cornerBadge: { text: "New", color: "bg-[#ff7828]" },
+        image: "assets/gift_set_dream_space.jpg",
+        rating: 5,
+        reviews: 24,
+        tabs: ["best-seller", "new-arrivals", "top-seller"]
+      },
+      {
+        id: "kids-3d-eva-pencil-case",
+        title: "3D EVA Zipper Pencil Case",
+        desc: "Shock-resistant molded 3D EVA hardtop stationery pouch in Astronaut, Unicorn, and Dino editions.",
+        priceText: "$6.00",
+        cornerBadge: { text: "New", color: "bg-[#ff7828]" },
+        image: "assets/pencil_case_eva_astronaut.jpg",
+        rating: 5,
+        reviews: 19,
+        tabs: ["best-seller", "new-arrivals"]
+      },
+      {
+        id: "kids-girls-bunny-pencil-box",
+        title: "Girls Bunny Pop-Out Box",
+        desc: "Lavender kawaii pop-out pencil case with combination dials, sharpener, and eraser compartment.",
+        priceText: "$8.00",
+        image: "assets/pencil_box_girls_purple.jpg",
+        rating: 5,
+        reviews: 16,
+        tabs: ["best-seller", "new-arrivals"]
+      },
+      {
+        id: "blush-wedding-keepsake-box",
+        title: "Ivory Wedding Gift Hamper",
+        desc: "Linen-textured ivory gift box with blush ribbon, wax-seal card, candle, and truffles.",
+        priceText: "$38.00",
+        image: "assets/hero_gift_luxury.jpg",
+        rating: 5,
+        reviews: 22,
+        tabs: ["best-seller", "top-seller"]
+      },
+      {
+        id: "guest-spa-welcome-tray",
+        title: "Hotel Guest Amenity Kit",
+        desc: "Boutique hospitality welcome kit with toiletries, slippers, bamboo comb, and custom tray.",
+        priceText: "$19.75",
+        image: "assets/hero_hotel_amenities.jpg",
+        rating: 5,
+        reviews: 9,
+        tabs: ["new-arrivals", "top-seller"]
+      },
+      {
+        id: "crimson-gold-festive-hamper",
+        title: "Festive Crimson & Gold Box",
+        desc: "Deep crimson embossed rigid box with satin bow, foil chocolates, and metallic tin jar.",
+        priceText: "$34.50",
+        cornerBadge: { text: "Hot", color: "bg-[#ff5b2e]" },
+        image: "assets/cat_festive_gifts.jpg",
+        rating: 5,
+        reviews: 16,
+        tabs: ["new-arrivals", "top-seller"]
+      }
+    ];
+
+    let activePopularTab = "best-seller";
+
+    function switchPopularTab(tab) {
+      activePopularTab = tab;
+      document.querySelectorAll('.pop-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.popTab === tab;
+        btn.classList.toggle('text-slate-900', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+      });
+      renderPopularProducts();
+    }
+
+    function renderPopularProducts() {
+      const grid = document.getElementById('popular-products-grid');
+      if (!grid) return;
+
+      const items = POPULAR_PRINT_PRODUCTS.filter(p => p.tabs.includes(activePopularTab)).slice(0, 8);
+      grid.innerHTML = items.map(item => {
+        let starsHtml = '';
+        for (let i = 0; i < 5; i++) {
+          starsHtml += `<span class="${i < item.rating ? 'text-amber-400' : 'text-slate-200'}">&#9733;</span>`;
+        }
+        const cornerBadgeHtml = item.cornerBadge
+          ? `<span class="absolute top-2.5 left-2.5 z-10 ${item.cornerBadge.color} text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">${item.cornerBadge.text}</span>`
+          : '';
+        const discountBadgeHtml = item.discountBadge
+          ? `<span class="bg-[#1d63ff] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">${item.discountBadge}</span>`
+          : '';
+
+        return `
+          <a href="products.html?product=${item.id}"
+             class="bg-white border border-slate-200 rounded-2xl p-4 hover:shadow-lg hover:border-slate-300 transition-all flex flex-col group">
+            <div class="relative bg-[#f4f5f7] rounded-xl aspect-square overflow-hidden mb-4 flex items-center justify-center">
+              ${cornerBadgeHtml}
+              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <h3 class="font-bold text-[15px] text-slate-900 mb-1.5 leading-snug group-hover:text-blue-600 transition-colors">
+              ${item.title}
+            </h3>
+            <p class="text-[12px] text-slate-500 leading-relaxed line-clamp-2 mb-3.5">
+              ${item.desc}
+            </p>
+            <div class="mt-auto">
+              <div class="flex items-center gap-2 mb-1.5">
+                ${discountBadgeHtml}
+                <span class="font-bold text-[15px] text-slate-900">${item.priceText}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px]">
+                <span class="flex items-center tracking-tight text-xs">${starsHtml}</span>
+                <span class="text-slate-400 font-medium">(${item.reviews})</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function initSmoothScroll() {
+      if (typeof Lenis === 'undefined') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.5
+      });
+      window.bocpakLenis = lenis;
+
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      // Smooth anchor navigation with sticky navbar offset
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -84, duration: 1.2 });
+          }
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initSmoothScroll();
+      initTestimonialsMarquee();
+      initWhyChooseScrollReveal();
+      renderPopularProducts();
+    });
+  
+    // Typewriter Effect for Hero Headline
+    const typewriterWords = [
+      "Custom Gifts",
+      "Promotional Gifts",
+      "Branded Packaging"
+    ];
+
+    let wordIdx = 0;
+    let charIdx = typewriterWords[0].length;
+    let isDeletingMode = true;
+    const typeTarget = document.getElementById('typewriter-text');
+
+    function runTypewriter() {
+      if (!typeTarget) return;
+      const currentWord = typewriterWords[wordIdx];
+
+      if (isDeletingMode) {
+        charIdx--;
+        typeTarget.textContent = currentWord.substring(0, charIdx);
+      } else {
+        charIdx++;
+        typeTarget.textContent = currentWord.substring(0, charIdx);
+      }
+
+      let speed = isDeletingMode ? 40 : 80;
+
+      if (!isDeletingMode && charIdx === currentWord.length) {
+        // Full word typed: pause for user to read
+        isDeletingMode = true;
+        speed = 2000;
+      } else if (isDeletingMode && charIdx === 0) {
+        // Full word deleted: advance to next word
+        isDeletingMode = false;
+        wordIdx = (wordIdx + 1) % typewriterWords.length;
+        speed = 350;
+      }
+
+      setTimeout(runTypewriter, speed);
+    }
+
+    // Start typewriter
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(runTypewriter, 800));
+    } else {
+      setTimeout(runTypewriter, 800);
+    }
+</script>
+</body>
+</html>
+

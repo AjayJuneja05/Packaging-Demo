@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalog &amp; Details | Demo Site - Direct Sourcing, Custom Gifts &amp; Packaging</title>
+  <meta name="description" content="Explore custom corporate gifts, luxury hampers, branded packaging, food containers, and direct manufacturer sourcing at wholesale prices.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lenis smooth momentum scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Marcellus"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    @font-face {
+      font-family: "bocpak-icon";
+      src: url("assets/bocpak-icon.woff2") format("woff2");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    .bocpak-icon {
+      font-family: "bocpak-icon" !important;
+      font-style: normal;
+      font-weight: normal;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .bocpak-icon-box1:before { content: "\e00b"; }
+    .bocpak-icon-pizza-box:before { content: "\e02f"; }
+    .bocpak-icon-softdrinks:before { content: "\e043"; }
+    .bocpak-icon-shopping-bag1:before { content: "\e041"; }
+    .bocpak-icon-search:before { content: "\e0be"; }
+    .bocpak-icon-wishlist:before { content: "\e0d6"; }
+    .bocpak-icon-cart:before { content: "\e08a"; }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Lenis smooth scroll base integration */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    html.lenis,
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- TOP WHITE NAVIGATION BAR (Matches Homepage) -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Left: Logo & Navigation -->
+      <div class="flex items-center gap-7 lg:gap-10">
+        <a href="index.html" class="flex-shrink-0 inline-flex items-center gap-2.5" title="Back to Home">
+          <span class="w-8 h-8 rounded-xl bg-[#ff4a5d] flex items-center justify-center shadow-sm shadow-[#ff4a5d]/25 shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+            </svg>
+          </span>
+          <span class="font-sans font-extrabold text-[21px] sm:text-[23px] tracking-tight text-gray-900">Demo Site</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-gray-900 font-bold text-[14.5px]">
+          <a href="products.html" class="text-blue-600 flex items-center gap-1.5 transition-colors">
+            <span>All Products</span>
+          </a>
+
+          <a href="products.html?category=Wedding+Gifts" class="flex items-center gap-2 hover:text-[#ff4a5d] transition-colors group">
+            <i class="bocpak-icon bocpak-icon-box1 text-[24px] text-gray-900 group-hover:text-[#ff4a5d] transition-colors"></i>
+            <span>Gifts</span>
+          </a>
+
+          <a href="products.html?category=Custom+Packaging" class="flex items-center gap-2 hover:text-[#ff4a5d] transition-colors group">
+            <i class="bocpak-icon bocpak-icon-pizza-box text-[24px] text-gray-900 group-hover:text-[#ff4a5d] transition-colors"></i>
+            <span>Packaging</span>
+          </a>
+
+          <a href="products.html?category=Coffee+Cups" class="flex items-center gap-2 hover:text-[#ff4a5d] transition-colors group">
+            <i class="bocpak-icon bocpak-icon-softdrinks text-[24px] text-gray-900 group-hover:text-[#ff4a5d] transition-colors"></i>
+            <span>Cups</span>
+          </a>
+
+          <a href="products.html?category=Branded+Packaging" class="flex items-center gap-2 hover:text-[#ff4a5d] transition-colors group">
+            <i class="bocpak-icon bocpak-icon-shopping-bag1 text-[24px] text-gray-900 group-hover:text-[#ff4a5d] transition-colors"></i>
+            <span>Branded</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right: Calculator CTA -->
+      <div class="flex items-center gap-4 sm:gap-5 text-gray-900">
+        <a href="index.html#promo-banners" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors shadow-sm">
+          <span>Custom Offers</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB & PAGE HEADER -->
+  <section class="bg-slate-50 border-b border-slate-200 py-7">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <nav class="text-xs font-mono text-slate-500 flex items-center gap-2 mb-2" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-blue-600 transition-colors">Home</a>
+          <span>/</span>
+          <button onclick="selectCatalogCategory('All Products')" class="hover:text-blue-600 transition-colors cursor-pointer">Products</button>
+          <span id="breadcrumb-sep" class="hidden">/</span>
+          <span id="breadcrumb-current" class="text-slate-900 font-bold">All Products</span>
+        </nav>
+        <h1 id="catalog-heading" class="text-2xl sm:text-3xl font-serif text-slate-900">
+          All Custom Gifts &amp; Packaging Products
+        </h1>
+      </div>
+
+      <!-- Search & Sort Controls -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="relative">
+          <input id="catalog-search" type="text" placeholder="Search products..." oninput="renderCatalog()"
+                 class="w-56 sm:w-64 bg-white border border-slate-300 rounded-xl pl-9 pr-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 shadow-sm" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <select id="catalog-sort" onchange="renderCatalog()"
+                class="bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600 shadow-sm cursor-pointer">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CATALOG + LEFT SIDEBAR CATEGORIES -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col lg:flex-row gap-8 items-start">
+
+      <!-- LEFT SIDEBAR: ALL CATEGORIES -->
+      <aside class="w-full lg:w-72 flex-shrink-0 lg:sticky lg:top-24 space-y-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <h2 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
+              All Categories
+            </h2>
+            <button onclick="selectCatalogCategory('All Products')" class="text-[11px] font-semibold text-blue-600 hover:underline cursor-pointer">
+              Reset
+            </button>
+          </div>
+
+          <ul id="sidebar-categories" class="space-y-1 text-sm">
+            <!-- Populated dynamically by JS with item counts -->
+          </ul>
+        </div>
+
+        <!-- MOQ Filter Box -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 mb-3">
+            Minimum Order (MOQ)
+          </h3>
+          <div class="space-y-2 text-xs text-slate-700">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="moq-filter" value="all" checked onchange="renderCatalog()" class="accent-blue-600">
+              <span>All MOQ Tiers</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="moq-filter" value="50" onchange="renderCatalog()" class="accent-blue-600">
+              <span>Low Minimum (25 – 50 units)</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="moq-filter" value="100" onchange="renderCatalog()" class="accent-blue-600">
+              <span>Standard Wholesale (100+ units)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Direct Factory Guarantee Card -->
+        <div class="bg-gradient-to-br from-blue-50 via-white to-slate-50 border border-blue-200/80 rounded-2xl p-5 shadow-sm">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-600 block mb-1.5">
+            Direct Manufacturer Pricing
+          </span>
+          <h3 class="font-serif text-lg text-slate-900 mb-2">
+            200+ Verified Partners
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            Every gift hamper and packaging item is sourced directly from vetted manufacturers in India &amp; China with custom branding.
+          </p>
+          <a href="index.html#promo-banners" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700">
+            Explore Printing Offers &rarr;
+          </a>
+        </div>
+      </aside>
+
+      <!-- RIGHT CONTENT AREA: PRODUCT CARDS GRID OR PRODUCT DETAIL VIEW -->
+      <div class="flex-1 w-full min-w-0">
+
+        <!-- GRID VIEW -->
+        <div id="catalog-grid-view">
+          <div class="flex items-center justify-between mb-6">
+            <p id="results-count" class="text-xs font-mono text-slate-500">
+              Showing all products
+            </p>
+            <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full font-semibold">
+              Wholesale Tier Pricing Active
+            </span>
+          </div>
+
+          <div id="product-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden text-center py-16 bg-slate-50 border border-slate-200 rounded-2xl">
+            <p class="font-serif text-xl text-slate-900 mb-2">No matching products found</p>
+            <p class="text-xs text-slate-500 mb-4">Try clearing your search filter or choosing another category on the left.</p>
+            <button onclick="resetAllFilters()" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 cursor-pointer">
+              View All Products
+            </button>
+          </div>
+        </div>
+
+        <!-- ENLARGED IMAGE LIGHTBOX MODAL -->
+        <div id="imageLightboxModal" onclick="closeImageLightbox()" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
+          <div onclick="event.stopPropagation()" class="relative bg-white rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between gap-4 pb-3 mb-3 border-b border-slate-100">
+              <div>
+                <h3 id="lightbox-title" class="text-sm sm:text-base font-bold text-slate-900"></h3>
+                <p id="lightbox-subtitle" class="text-xs text-slate-500"></p>
+              </div>
+              <button type="button" onclick="closeImageLightbox()" aria-label="Close enlarged image"
+                      class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center text-lg font-bold transition-colors cursor-pointer">
+                &times;
+              </button>
+            </div>
+
+            <div class="relative w-full bg-[#f8fafc] rounded-2xl border border-slate-100 flex items-center justify-center overflow-hidden min-h-[300px] max-h-[70vh] p-3">
+              <button id="lightbox-prev" type="button" onclick="stepLightboxImage(-1)" aria-label="Previous image"
+                      class="hidden absolute left-3 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white shadow-md border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-bold cursor-pointer">
+                &lsaquo;
+              </button>
+              <img id="lightbox-img" src="" alt="" class="max-h-[65vh] w-auto max-w-full object-contain rounded-xl" />
+              <button id="lightbox-next" type="button" onclick="stepLightboxImage(1)" aria-label="Next image"
+                      class="hidden absolute right-3 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white shadow-md border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-bold cursor-pointer">
+                &rsaquo;
+              </button>
+            </div>
+
+            <div id="lightbox-thumbs" class="hidden grid grid-cols-4 gap-2.5 w-full max-w-xl mt-4">
+              <!-- Populated when product has multiple images -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- QUOTE BASKET DRAWER MODAL -->
+  <div id="quoteDrawerModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-end">
+    <div class="bg-white w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl border-l border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-600 block">Wholesale Inquiry</span>
+          <h3 class="text-xl font-serif text-slate-900">Your Quote Basket</h3>
+        </div>
+        <button onclick="closeQuoteDrawer()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+
+      <div id="quote-basket-items" class="flex-1 overflow-y-auto py-4 space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="border-t border-slate-200 pt-4 space-y-3">
+        <div class="flex items-center justify-between text-sm font-bold text-slate-900">
+          <span>Estimated Total:</span>
+          <span id="drawer-total" class="text-xl text-blue-600 font-mono">$0.00</span>
+        </div>
+        <input id="quote-email-input" type="email" placeholder="Enter your work email for wholesale quote..."
+               class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600" />
+        <button onclick="submitBasketQuote()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md cursor-pointer">
+          Submit Quote Request &rarr;
+        </button>
+        <div id="quote-submit-feedback" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono text-center"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (Matched to Hero Section & Font) -->
+  <footer class="bg-[#050508] text-white relative overflow-hidden border-t border-white/10 pt-14 pb-10 px-4 sm:px-6 lg:px-8 mt-12 font-sans">
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: radial-gradient(ellipse at 85% 0%, rgba(39, 87, 255, 0.24), transparent 55%), radial-gradient(ellipse at 12% 100%, rgba(192, 38, 211, 0.16), transparent 55%);"></div>
+    <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+      <div class="space-y-4">
+        <a href="index.html" class="inline-flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#ff4a5d] flex items-center justify-center shadow-sm shadow-[#ff4a5d]/25 shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+            </svg>
+          </span>
+          <span class="font-sans font-extrabold text-[22px] tracking-tight text-white">Demo Site</span>
+        </a>
+        <p class="text-[13.5px] font-sans font-normal text-gray-300 leading-relaxed">
+          Direct sourcing from 200+ vetted manufacturers across India &amp; China for custom corporate gifts, luxury hampers, and branded packaging.
+        </p>
+        <span class="inline-block text-[11px] font-sans font-semibold uppercase tracking-[0.14em] text-[#ff4a5d]">
+          Direct Sourcing. Better Pricing.
+        </span>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-[19px] font-normal text-white mb-4">Gift Services</h4>
+        <ul class="text-[13.5px] font-sans font-normal text-gray-300 space-y-2.5">
+          <li><button onclick="selectCatalogCategory('Kids\' Gifts')" class="hover:text-white transition-colors cursor-pointer">Kids&rsquo; Gifts</button></li>
+          <li><button onclick="selectCatalogCategory('Wedding Gifts')" class="hover:text-white transition-colors cursor-pointer">Wedding Gifts</button></li>
+          <li><button onclick="selectCatalogCategory('Guest Gift Hampers')" class="hover:text-white transition-colors cursor-pointer">Guest Gift Hampers</button></li>
+          <li><button onclick="selectCatalogCategory('Festive Gifts')" class="hover:text-white transition-colors cursor-pointer">Festive Gifts</button></li>
+          <li><button onclick="selectCatalogCategory('Promotional Products')" class="hover:text-white transition-colors cursor-pointer">Promotional Products</button></li>
+          <li><button onclick="selectCatalogCategory('Personalized Gifts')" class="hover:text-white transition-colors cursor-pointer">Personalized Gifts</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-[19px] font-normal text-white mb-4">Packaging &amp; Sourcing</h4>
+        <ul class="text-[13.5px] font-sans font-normal text-gray-300 space-y-2.5">
+          <li><button onclick="selectCatalogCategory('Custom Packaging')" class="hover:text-white transition-colors cursor-pointer">Custom Packaging</button></li>
+          <li><button onclick="selectCatalogCategory('Branded Packaging')" class="hover:text-white transition-colors cursor-pointer">Branded Packaging</button></li>
+          <li><button onclick="selectCatalogCategory('Food Packaging')" class="hover:text-white transition-colors cursor-pointer">Food Packaging</button></li>
+          <li><button onclick="selectCatalogCategory('Coffee Cups')" class="hover:text-white transition-colors cursor-pointer">Coffee Cups</button></li>
+          <li><button onclick="selectCatalogCategory('Custom Sourcing')" class="hover:text-white transition-colors cursor-pointer">Custom Sourcing</button></li>
+          <li><button onclick="selectCatalogCategory('Custom Printing & Branding')" class="hover:text-white transition-colors cursor-pointer">Custom Printing &amp; Branding</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-[19px] font-normal text-white mb-4">Explore &amp; Support</h4>
+        <ul class="text-[13.5px] font-sans font-normal text-gray-300 space-y-2.5">
+          <li><a href="index.html#why-choose-us" class="hover:text-white transition-colors">Why Choose Demo Site</a></li>
+          <li><a href="index.html#shopping-categories" class="hover:text-white transition-colors">Shopping by Categories</a></li>
+          <li><a href="index.html#popular-print-products" class="hover:text-white transition-colors">Popular Products</a></li>
+          <li><a href="index.html#packaging-process" class="hover:text-white transition-colors">Eco Packaging Process</a></li>
+          <li><a href="index.html#testimonials" class="hover:text-white transition-colors">Customer Testimonials</a></li>
+          <li><a href="index.html#help-center" class="hover:text-white transition-colors">Help Center &amp; FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-sans font-normal text-gray-400">
+      <span>&copy; 2026 Demo Site &bull; Direct Sourcing. Better Pricing. &bull; All Rights Reserved.</span>
+      <span>100% Sustainable Packaging &bull; Direct India &amp; China Imports &bull; Wholesale Fulfillment</span>
+    </div>
+  </footer>
+
+  <!-- PRODUCT CATALOG DATA & INTERACTIVE LOGIC -->
+  <script>
+    const ALL_CATEGORIES = [
+      "All Products",
+      "Kids' Gifts",
+      "Wedding Gifts",
+      "Guest Gift Hampers",
+      "Festive Gifts",
+      "Promotional Products",
+      "Personalized Gifts",
+      "Food Packaging",
+      "Coffee Cups",
+      "Branded Packaging",
+      "Custom Packaging",
+      "Custom Sourcing",
+      "Custom Printing & Branding"
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "kids-corporate-activity-hamper",
+        sku: "KG-201",
+        title: "Corporate Gifting for Kids Hamper",
+        category: "Kids' Gifts",
+        price: 28.90,
+        moq: 50,
+        rating: 5,
+        reviews: 11,
+        image: "assets/hero_gift_kids.jpg",
+        shortDesc: "Pastel custom-printed box with plush bear, coloring book, 12-color crayons, puzzle, building blocks, toy car & water bottle.",
+        fullDesc: "Ideal for family-friendly corporate events, holiday employee family gifts, and kids' retail promotions. Printed on FSC-certified board with pastel soy inks and satin bow closure.",
+        specs: { "Box Dimensions": "13\" × 10\" × 4.5\"", "Material": "SBS Pastel Laminated Board", "MOQ": "50 Sets", "Lead Time": "10–12 Days", "Origin": "Factory Direct", "Branding": "Custom Lid Tag & Theme" }
+      },
+      {
+        id: "kids-multifunction-pencil-box",
+        sku: "KG-204",
+        title: "Multi-Function Pop-Out Pencil Box",
+        category: "Kids' Gifts",
+        price: 8.50,
+        moq: 50,
+        rating: 5,
+        reviews: 18,
+        image: "assets/pencil_box_space_black.jpg",
+        images: [
+          { src: "assets/pencil_box_space_black.jpg", label: "Space Exploration (Black)" },
+          { src: "assets/pencil_box_space_blue.jpg", label: "Space Exploration (Blue)" },
+          { src: "assets/pencil_box_capybara.jpg", label: "Capybara Study (Yellow)" },
+          { src: "assets/pencil_box_robot.jpg", label: "Mecha Robot (Black)" }
+        ],
+        shortDesc: "Magnetic hard-shell pencil box with built-in sharpener, pop-out drawers, schedule card & 4 themed editions.",
+        fullDesc: "Feature-packed kids' gift and school stationery organizer with dual magnetic flaps, push-button pop-out eraser/sharpener compartments, dial locks, integrated class schedule card, and 5-slot pen holder. Available across 4 vibrant editions: Space Exploration (Black & Blue), Capybara Study, and Mecha Robot.",
+        specs: { "Box Dimensions": "9.6\" × 3.5\" × 1.4\"", "Material": "ABS BPA-Free Hard Shell", "MOQ": "50 Units (Assorted)", "Lead Time": "7–10 Days", "Origin": "Direct Stationery Factory", "Designs Included": "Space Black, Space Blue, Capybara, Robot" }
+      },
+      {
+        id: "kids-lock-carry-pencil-box",
+        sku: "KG-206",
+        title: "Combination-Lock Carry Pencil Box",
+        category: "Kids' Gifts",
+        price: 6.00,
+        moq: 50,
+        rating: 5,
+        reviews: 14,
+        image: "assets/pencil_box_lock_carry.jpg",
+        shortDesc: "Cylindrical hard-shell kids pencil case with top handle, 4-digit combo lock & Undersea, Dream Spaces, Dino & Unicorn prints.",
+        fullDesc: "Portable cylindrical tin/ABS stationery box featuring an easy-grip carry handle and working 4-digit combination lock. Offered in Undersea World, Dream Spaces, Simple Roar Some, and Unicorn themed editions.",
+        specs: { "Case Dimensions": "8.5\" × 3.3\" × 3.3\"", "Material": "Printed Metal & ABS Lock", "MOQ": "50 Units", "Lead Time": "7–10 Days", "Origin": "Direct Stationery Factory", "Editions": "Undersea, Dream Spaces, Dino, Unicorn" }
+      },
+      {
+        id: "kids-girls-bunny-pencil-box",
+        sku: "KG-208",
+        title: "Girls' Bunny Pop-Out Pencil Box",
+        category: "Kids' Gifts",
+        price: 8.00,
+        moq: 50,
+        rating: 5,
+        reviews: 16,
+        image: "assets/pencil_box_girls_purple.jpg",
+        shortDesc: "Lavender kawaii bunny pop-out pencil case with dual combination dials, built-in sharpener, eraser drawer & 5-pencil tray.",
+        fullDesc: "Cute pastel lavender multi-function pencil case with push-button pop-out trays, built-in sharpener, combination lock dials, and sweet dessert & bunny artwork designed for kids' gifts.",
+        specs: { "Box Dimensions": "9.6\" × 3.5\" × 1.4\"", "Material": "ABS BPA-Free Hard Shell", "MOQ": "50 Units", "Lead Time": "7–10 Days", "Origin": "Direct Stationery Factory", "Design": "Lavender Kawaii Bunny" }
+      },
+      {
+        id: "kids-3d-eva-pencil-case",
+        sku: "KG-210",
+        title: "3D EVA Embossed Zipper Pencil Case",
+        category: "Kids' Gifts",
+        price: 6.00,
+        moq: 50,
+        rating: 5,
+        reviews: 19,
+        image: "assets/pencil_case_eva_astronaut.jpg",
+        images: [
+          { src: "assets/pencil_case_eva_astronaut.jpg", label: "Astronaut & Mesh Interior" },
+          { src: "assets/pencil_case_eva_pastel.jpg", label: "Unicorn, Dino & Pastel Pack" },
+          { src: "assets/pencil_case_eva_space.jpg", label: "Space, Rocket & Lion Pack" }
+        ],
+        shortDesc: "Waterproof molded 3D EVA hardtop zipper pouch with inner mesh divider in Astronaut, Unicorn, Dino & Space editions.",
+        fullDesc: "Shock-resistant molded 3D EVA hard-shell stationery pouch with smooth twin zippers, spacious inner mesh pocket, and assorted kids themes including Astronaut, Unicorn, Dinosaur, Lion, and Outer Space.",
+        specs: { "Case Dimensions": "9.0\" × 4.0\" × 1.8\"", "Material": "3D Molded EVA Hardtop", "MOQ": "50 Units (Assorted)", "Lead Time": "7–10 Days", "Origin": "Direct Stationery Factory", "Designs Included": "Astronaut, Pastel Pack, Space Pack" }
+      },
+      {
+        id: "kids-bottle-stationery-gift-set",
+        sku: "KG-212",
+        title: "All-in-One Kids Stationery & Bottle Gift Set",
+        category: "Kids' Gifts",
+        price: 10.00,
+        moq: 50,
+        rating: 5,
+        reviews: 24,
+        image: "assets/gift_set_dream_space.jpg",
+        images: [
+          { src: "assets/gift_set_dream_space.jpg", label: "Dream Space" },
+          { src: "assets/gift_set_undersea.jpg", label: "Undersea World" },
+          { src: "assets/gift_set_yummy_candy.jpg", label: "Yummy Candy" },
+          { src: "assets/gift_set_dinosaurs.jpg", label: "Dinosaurs" },
+          { src: "assets/gift_set_girls_day.jpg", label: "Perfect Girl's Day" },
+          { src: "assets/gift_set_size_chart.png", label: "Size: 29×23×6.7 cm" }
+        ],
+        shortDesc: "Carry-handle window gift box with water bottle, metal pencil case, 2 pencils, ruler, eraser, sharpener & mini notebook.",
+        fullDesc: "Complete birthday return gift and school starter hamper (29cm × 23cm × 6.7cm) featuring a coordinated water bottle with carabiner clip, pencil case, pencils, ruler, sharpener, eraser, and pocket notebook across 5 themed editions.",
+        specs: { "Box Dimensions": "29 × 23 × 6.7 cm", "Contents": "Bottle, Case, 2 Pencils, Notebook+", "MOQ": "50 Sets (Assorted)", "Lead Time": "7–10 Days", "Origin": "Direct Factory Packaging", "Themes": "Space, Undersea, Candy, Dino, Girl's Day" }
+      },
+      {
+        id: "blush-wedding-keepsake-box",
+        sku: "WG-305",
+        title: "Ivory & Blush Wedding Gift Hamper",
+        category: "Wedding Gifts",
+        price: 38.00,
+        moq: 25,
+        rating: 5,
+        reviews: 22,
+        image: "assets/hero_gift_luxury.jpg",
+        shortDesc: "Linen-textured ivory gift box with blush ribbon, gold wax-seal card, embroidered towel, scented candle & artisan truffles.",
+        fullDesc: "Crafted for luxury destination weddings, bridal suites, and VIP guest welcomes. Features foil-edged rigid construction, custom monogrammed wax-seal stationery, and bespoke ribbon colors.",
+        specs: { "Box Dimensions": "13\" × 10.5\" × 4\"", "Material": "Textured Linen Rigid Board", "MOQ": "25 Sets", "Lead Time": "7–10 Days", "Origin": "Direct Artisanal Partner", "Branding": "Monogram Foil + Wax Seal" }
+      },
+      {
+        id: "guest-spa-welcome-tray",
+        sku: "GH-402",
+        title: "Luxury Hotel Guest Amenity Kit",
+        category: "Guest Gift Hampers",
+        price: 19.75,
+        moq: 50,
+        rating: 5,
+        reviews: 9,
+        image: "assets/hero_hotel_amenities.jpg",
+        shortDesc: "Boutique hospitality welcome kit with travel toiletries, cotton slippers, bamboo comb, soap bar & presentation tray.",
+        fullDesc: "Tailored for boutique hotels, resorts, and VIP guest stays. Every bottle, sachet, and box can be custom-labeled with your property logo at competitive direct factory pricing.",
+        specs: { "Tray Dimensions": "11\" × 8\" × 2.5\"", "Material": "Eco Kraft & Cotton Packaging", "MOQ": "50 Kits", "Lead Time": "7–10 Days", "Origin": "India & China Partners", "Branding": "Custom Bottle Labels & Emboss" }
+      },
+      {
+        id: "crimson-gold-festive-hamper",
+        sku: "FG-501",
+        title: "Festive Crimson & Gold Gift Box",
+        category: "Festive Gifts",
+        price: 34.50,
+        moq: 50,
+        rating: 5,
+        reviews: 16,
+        image: "assets/cat_festive_gifts.jpg",
+        shortDesc: "Deep crimson embossed rigid box with gold satin bow, foil-wrapped chocolates, ornate metallic tin jar & festive assortment.",
+        fullDesc: "Make seasonal celebrations, Diwali, Christmas, and New Year corporate gifting unforgettable. Foil-embossed crimson board paired with food-grade golden trays.",
+        specs: { "Box Dimensions": "11.5\" × 11.5\" × 4\"", "Material": "1200gsm Crimson Rigid Board", "MOQ": "50 Sets", "Lead Time": "7–10 Days", "Origin": "Direct Manufacturer", "Branding": "Gold Foil Embossing" }
+      },
+      {
+        id: "vibrant-takeaway-food-suite",
+        sku: "FP-601",
+        title: "Custom Printed Food & Takeaway Boxes",
+        category: "Food Packaging",
+        price: 13.00,
+        moq: 100,
+        rating: 5,
+        reviews: 15,
+        image: "assets/hero_food_packaging.jpg",
+        shortDesc: "FDA food-grade burger cartons, pizza boxes, fry sleeves, gable boxes & windowed pastry bags in kraft or full-color print.",
+        fullDesc: "Grease-resistant, sustainably sourced foodservice packaging built for restaurants, bakeries, and food brands. Available in natural kraft or vibrant multi-color offset printing (priced per 25-pack bundle).",
+        specs: { "Bundle Size": "25 Units / Pack", "Material": "FDA Food-Grade Kraft / SBS", "MOQ": "100 Units", "Lead Time": "4–7 Days", "Origin": "Direct Press / Factory", "Branding": "Soy-Ink Full Color Print" }
+      },
+      {
+        id: "insulated-custom-coffee-cups",
+        sku: "CC-702",
+        title: "Double-Wall Custom Coffee Cups",
+        category: "Coffee Cups",
+        price: 22.40,
+        moq: 100,
+        rating: 5,
+        reviews: 12,
+        image: "assets/hero_coffee_cups.jpg",
+        shortDesc: "Thermal insulated hot paper cups, crystal-clear cold tumblers, dessert tubs & compostable sip lids in 8oz–20oz sizes.",
+        fullDesc: "Keep beverages hot without needing a separate sleeve, or showcase iced drinks in crystal-clear custom-printed PET/PLA cups (priced per 50-cup sleeve).",
+        specs: { "Sizes": "8oz, 12oz, 16oz, 20oz", "Material": "FSC Double-Wall Paperboard", "MOQ": "100 Units", "Lead Time": "5–8 Days", "Origin": "Direct Cup Manufacturer", "Branding": "360° Wrap-Around Print" }
+      },
+      {
+        id: "branded-packaging-complete-line",
+        sku: "BP-801",
+        title: "All-In-One Branded Packaging Suite",
+        category: "Branded Packaging",
+        price: 48.00,
+        moq: 50,
+        rating: 5,
+        reviews: 21,
+        image: "assets/why_choose_packaging_suite.jpg",
+        shortDesc: "Coordinated retail paper bags, stand-up pouches, corrugated mailers, tissue wraps, packing tape & custom ribbon gift boxes.",
+        fullDesc: "Unify your entire unboxing experience with color-matched packaging across bags, mailers, tissue paper, stickers, and rigid boxes from a single direct supplier.",
+        specs: { "Kit Scope": "Multi-SKU Color Matched", "Material": "Kraft, SBS & Barrier Film", "MOQ": "50 Sets", "Lead Time": "7–12 Days", "Origin": "India & China Partners", "Branding": "Pantone Color Matching" }
+      },
+      {
+        id: "custom-mailer-corrugated-box",
+        sku: "CP-901",
+        title: "Custom Printed E-Commerce Mailers",
+        category: "Custom Packaging",
+        price: 1.48,
+        moq: 100,
+        rating: 5,
+        reviews: 19,
+        image: "assets/hero_paper_tissue.jpg",
+        shortDesc: "Sturdy self-locking shipping mailers, custom tissue paper sheets & printed inner wraps engineered for retail unboxing.",
+        fullDesc: "Inside-and-outside custom printed corrugated boxes paired with branded acid-free tissue paper and protective wrap rolls.",
+        specs: { "Custom Sizes": "4\"–24\" Length", "Material": "E-Flute White / Kraft", "MOQ": "100 Boxes", "Lead Time": "3–5 Days", "Origin": "Direct Press", "Branding": "Matte / Gloss / Soft-Touch" }
+      },
+      {
+        id: "promotional-merch-kit",
+        sku: "PM-105",
+        title: "Branded Corporate Promo Bundle",
+        category: "Promotional Products",
+        price: 24.50,
+        moq: 50,
+        rating: 5,
+        reviews: 8,
+        image: "assets/hero_gift_corporate.jpg",
+        shortDesc: "Custom logo drinkware, hardcover notebooks, metallic pens & welcome gift trays sourced wholesale for conferences & trade shows.",
+        fullDesc: "High-impact promotional merchandise kits pre-kitted in custom boxes for conferences, company offsites, and product launches.",
+        specs: { "Components": "Bottle + Journal + Pen + Box", "Customization": "Laser / UV / Screen Print", "MOQ": "50 Kits", "Lead Time": "7–10 Days", "Origin": "China / India Direct", "Branding": "Multi-Location Logo Print" }
+      },
+      {
+        id: "personalized-monogram-set",
+        sku: "PG-109",
+        title: "Personalized Monogrammed Keepsake Set",
+        category: "Personalized Gifts",
+        price: 39.00,
+        moq: 25,
+        rating: 5,
+        reviews: 13,
+        image: "assets/hero_gift_luxury.jpg",
+        shortDesc: "Individual recipient personalization with wax-sealed notes, custom embroidered linens & bespoke candle labels.",
+        fullDesc: "Add recipient names, custom greeting cards, embroidered monograms, and personalized packaging tags to make every single gift feel one-of-a-kind.",
+        specs: { "Personalization": "Variable Data Names & Cards", "Finish": "Gold Wax Seal + Embroidery", "MOQ": "25 Sets", "Lead Time": "7–10 Days", "Origin": "Artisanal Direct Partner", "Branding": "1-to-1 Recipient Labels" }
+      },
+      {
+        id: "direct-custom-sourcing-program",
+        sku: "CS-950",
+        title: "Factory-Direct Custom Product Sourcing",
+        category: "Custom Sourcing",
+        price: 100.65,
+        moq: 100,
+        rating: 5,
+        reviews: 11,
+        image: "assets/why_choose_packaging_suite.jpg",
+        shortDesc: "End-to-end global sourcing from 200+ vetted India & China manufacturers with custom tooling, molds, QC & landed freight.",
+        fullDesc: "Have a unique gift item, custom container, or multi-component retail kit in mind? We source directly from audited factories, manage prototyping, inspect quality, and handle wholesale logistics.",
+        specs: { "Network": "200+ Audited Factories", "Regions": "India & China Hubs", "MOQ": "100+ Units", "Prototyping": "5–10 Business Days", "Quality": "Pre-Shipment Inspection", "Delivery": "Air / Ocean / Door-to-Door" }
+      },
+      {
+        id: "custom-roll-labels-tapes",
+        sku: "PB-990",
+        title: "Custom Roll Labels, Stickers & Tape",
+        category: "Custom Printing & Branding",
+        price: 16.50,
+        moq: 100,
+        rating: 5,
+        reviews: 17,
+        image: "assets/hero_custom_labels.jpg",
+        shortDesc: "Die-cut sticker sheets, waterproof BOPP product roll labels, printed kraft packing tapes & custom foil hang tags.",
+        fullDesc: "Vibrant full-color offset and digital printing on waterproof vinyl, textured estate paper, metallic foil stocks, and water-activated kraft packaging tape.",
+        specs: { "Formats": "Rolls, Sheets & Die-Cut", "Finish": "Matte, Gloss, Holographic", "MOQ": "100 Units", "Lead Time": "2–4 Business Days", "Origin": "Direct Print Facility", "Branding": "Any Shape / Size Die-Cut" }
+      }
+    ];
+
+    let activeCategory = "All Products";
+    let lightboxProduct = null;
+    let lightboxIdx = 0;
+    const cardSelectedImgIdx = {};
+    let basket = [];
+
+    // Open enlarged image lightbox for any card image or multi-image thumbnail
+    function openImageLightbox(evt, productId, idx = null) {
+      if (evt) evt.stopPropagation();
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+
+      lightboxProduct = p;
+      const hasGallery = Array.isArray(p.images) && p.images.length > 0;
+      const targetIdx = idx !== null ? idx : (cardSelectedImgIdx[p.id] || 0);
+
+      if (hasGallery && p.images[targetIdx]) {
+        cardSelectedImgIdx[p.id] = targetIdx;
+        document.querySelectorAll(`[data-card-main="${p.id}"]`).forEach(img => {
+          img.src = p.images[targetIdx].src;
+          img.alt = `${p.title} - ${p.images[targetIdx].label}`;
+        });
+        document.querySelectorAll(`[data-card-thumb-group="${p.id}"] button`).forEach((btn, i) => {
+          btn.classList.toggle('border-blue-600', i === targetIdx);
+          btn.classList.toggle('ring-1', i === targetIdx);
+          btn.classList.toggle('ring-blue-600', i === targetIdx);
+          btn.classList.toggle('opacity-100', i === targetIdx);
+          btn.classList.toggle('border-slate-200', i !== targetIdx);
+          btn.classList.toggle('opacity-80', i !== targetIdx);
+        });
+      }
+
+      setLightboxImage(targetIdx);
+      document.getElementById('imageLightboxModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function setLightboxImage(idx) {
+      if (!lightboxProduct) return;
+      const hasGallery = Array.isArray(lightboxProduct.images) && lightboxProduct.images.length > 0;
+      const images = hasGallery
+        ? lightboxProduct.images
+        : [{ src: lightboxProduct.image, label: lightboxProduct.category }];
+
+      lightboxIdx = ((idx % images.length) + images.length) % images.length;
+      const current = images[lightboxIdx];
+
+      document.getElementById('lightbox-title').textContent = lightboxProduct.title;
+      document.getElementById('lightbox-subtitle').textContent = current.label;
+      const imgEl = document.getElementById('lightbox-img');
+      imgEl.src = current.src;
+      imgEl.alt = `${lightboxProduct.title} - ${current.label}`;
+
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+      const thumbsEl = document.getElementById('lightbox-thumbs');
+
+      if (images.length > 1) {
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        const thumbColsClass = images.length >= 6
+          ? 'grid-cols-3 sm:grid-cols-6 max-w-3xl'
+          : images.length === 3
+            ? 'grid-cols-3 max-w-md'
+            : 'grid-cols-4 max-w-xl';
+        thumbsEl.className = `grid ${thumbColsClass} gap-2.5 w-full mt-4`;
+        thumbsEl.innerHTML = images.map((img, i) => `
+          <button type="button" onclick="setLightboxImage(${i})"
+                  class="bg-white rounded-xl border p-1.5 flex flex-col items-center gap-1 transition-all cursor-pointer ${
+                    i === lightboxIdx
+                      ? 'border-blue-600 ring-2 ring-blue-600/30 opacity-100'
+                      : 'border-slate-200 opacity-75 hover:opacity-100'
+                  }">
+            <div class="w-full aspect-[4/3] overflow-hidden flex items-center justify-center">
+              <img src="${img.src}" alt="${img.label}" class="w-full h-full object-contain" />
+            </div>
+            <span class="text-[10px] font-medium text-slate-700 truncate w-full text-center">${img.label}</span>
+          </button>
+        `).join('');
+      } else {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        thumbsEl.classList.add('hidden');
+        thumbsEl.innerHTML = '';
+      }
+    }
+
+    function stepLightboxImage(delta) {
+      setLightboxImage(lightboxIdx + delta);
+    }
+
+    function closeImageLightbox() {
+      document.getElementById('imageLightboxModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      lightboxProduct = null;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('imageLightboxModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeImageLightbox();
+      else if (e.key === 'ArrowRight') stepLightboxImage(1);
+      else if (e.key === 'ArrowLeft') stepLightboxImage(-1);
+    });
+
+    // Helper: compute category count
+    function getCategoryCount(cat) {
+      if (cat === "All Products") return PRODUCTS.length;
+      return PRODUCTS.filter(p => p.category === cat).length;
+    }
+
+    // Helper: render star icons
+    function starsHTML(count) {
+      let s = '';
+      for (let i = 0; i < 5; i++) {
+        s += `<span class="${i < count ? 'text-amber-400' : 'text-slate-200'}">&#9733;</span>`;
+      }
+      return s;
+    }
+
+    // Render left sidebar ALL categories
+    function renderSidebarCategories() {
+      const container = document.getElementById('sidebar-categories');
+      container.innerHTML = ALL_CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat;
+        const count = getCategoryCount(cat);
+        return `
+          <li>
+            <button type="button" onclick="selectCatalogCategory('${cat.replace(/'/g, "\\'")}')"
+                    class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-blue-50 text-blue-700 font-bold border border-blue-200'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900 border border-transparent'
+                    }">
+              <span class="truncate pr-2">${cat}</span>
+              <span class="text-[11px] font-mono ${isActive ? 'text-blue-600 font-bold' : 'text-slate-400'}">(${count})</span>
+            </button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // Card markup matching screenshot layout (supports 4-image variant strip inside card)
+    function createProductCardHTML(p) {
+      const hasGallery = Array.isArray(p.images) && p.images.length > 0;
+      const activeIdx = cardSelectedImgIdx[p.id] || 0;
+      const activeImgSrc = hasGallery ? p.images[activeIdx].src : p.image;
+
+      const cardThumbGridClass = hasGallery && p.images.length >= 6
+        ? 'grid-cols-6 gap-1 h-10 sm:h-11'
+        : hasGallery && p.images.length === 3
+          ? 'grid-cols-3 gap-1.5 h-12 sm:h-14'
+          : 'grid-cols-4 gap-1.5 h-12 sm:h-14';
+      const mediaHTML = hasGallery
+        ? `
+          <div class="bg-[#f4f5f7] rounded-xl aspect-square overflow-hidden mb-4 p-2 flex flex-col gap-1.5">
+            <button type="button"
+                    onclick="openImageLightbox(event, '${p.id}', null)"
+                    title="Click to enlarge image"
+                    class="flex-1 min-h-0 bg-white rounded-lg overflow-hidden flex items-center justify-center p-1.5 cursor-zoom-in">
+              <img data-card-main="${p.id}" src="${activeImgSrc}" alt="${p.title}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+            </button>
+            <div data-card-thumb-group="${p.id}" class="grid ${cardThumbGridClass} shrink-0">
+              ${p.images.map((img, idx) => `
+                <button type="button"
+                        onclick="openImageLightbox(event, '${p.id}', ${idx})"
+                        title="Click to enlarge ${img.label}"
+                        class="bg-white rounded-md overflow-hidden border p-0.5 transition-all cursor-zoom-in hover:opacity-100 ${
+                          idx === activeIdx
+                            ? 'border-blue-600 ring-1 ring-blue-600 opacity-100'
+                            : 'border-slate-200 opacity-80'
+                        }">
+                  <img src="${img.src}" alt="${img.label}" class="w-full h-full object-contain" />
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `
+        : `
+          <button type="button"
+                  onclick="openImageLightbox(event, '${p.id}', 0)"
+                  title="Click to enlarge image"
+                  class="bg-[#f4f5f7] rounded-xl aspect-square overflow-hidden mb-4 flex items-center justify-center w-full cursor-zoom-in">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </button>
+        `;
+
+      return `
+        <article class="bg-white border border-slate-200 rounded-2xl p-4 hover:shadow-xl hover:border-blue-300/80 transition-all duration-200 flex flex-col group">
+          ${mediaHTML}
+          <h3 class="font-bold text-[16px] text-slate-900 mb-1.5 leading-snug">
+            ${p.title}
+          </h3>
+          <p class="text-[12.5px] text-slate-500 leading-relaxed line-clamp-2 mb-3.5">
+            ${p.shortDesc}
+          </p>
+          <div class="mt-auto">
+            <div class="font-bold text-[16px] text-slate-900 mb-1">
+              $${p.price.toFixed(2)}
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="flex items-center tracking-tight text-sm">${starsHTML(p.rating)}</span>
+              <span class="text-slate-500 font-medium">(${p.reviews})</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Filter, sort & render catalog cards
+    function renderCatalog() {
+      const search = (document.getElementById('catalog-search').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('catalog-sort').value;
+      const moqRadio = document.querySelector('input[name="moq-filter"]:checked');
+      const moqFilter = moqRadio ? moqRadio.value : 'all';
+
+      let list = PRODUCTS.filter(p => {
+        if (activeCategory !== "All Products" && p.category !== activeCategory) return false;
+        if (moqFilter === '50' && p.moq > 50) return false;
+        if (moqFilter === '100' && p.moq < 100) return false;
+        if (search) {
+          const hay = `${p.title} ${p.category} ${p.shortDesc} ${p.sku}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sortBy === 'rating') list.sort((a, b) => b.reviews - a.reviews);
+
+      const grid = document.getElementById('product-cards-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('results-count');
+
+      countEl.textContent = `Showing ${list.length} product${list.length === 1 ? '' : 's'} in ${activeCategory}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(createProductCardHTML).join('');
+      }
+    }
+
+    // Switch category cleanly from sidebar or links
+    function selectCatalogCategory(cat) {
+      activeCategory = ALL_CATEGORIES.includes(cat) ? cat : "All Products";
+      closeImageLightbox();
+
+      document.getElementById('catalog-heading').textContent =
+        activeCategory === "All Products" ? "All Custom Gifts & Packaging Products" : activeCategory;
+      document.getElementById('breadcrumb-current').textContent = activeCategory;
+
+      renderSidebarCategories();
+      renderCatalog();
+      if (window.bocpakLenis) window.bocpakLenis.scrollTo(0, { duration: 0.9 });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAllFilters() {
+      document.getElementById('catalog-search').value = '';
+      document.getElementById('catalog-sort').value = 'featured';
+      const allMoq = document.querySelector('input[name="moq-filter"][value="all"]');
+      if (allMoq) allMoq.checked = true;
+      selectCatalogCategory('All Products');
+    }
+
+    function updateBasketUI() {
+      const totalItems = basket.length;
+      const totalAmt = basket.reduce((sum, item) => sum + item.qty * item.unitPrice, 0);
+      const navCartSummary = document.getElementById('nav-cart-summary');
+      if (navCartSummary) navCartSummary.textContent = `${totalItems} • $${totalAmt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('drawer-total').textContent = `$${totalAmt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const itemsEl = document.getElementById('quote-basket-items');
+      if (basket.length === 0) {
+        itemsEl.innerHTML = `<div class="text-center py-12 text-xs text-slate-500">Your quote basket is empty. Open any product card to add quantities for a custom wholesale quote.</div>`;
+      } else {
+        itemsEl.innerHTML = basket.map((item, idx) => `
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <img src="${item.image}" alt="${item.title}" class="w-14 h-14 rounded-lg object-cover flex-shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate">${item.title}</div>
+              <div class="text-[11px] text-slate-500 truncate">${item.branding}</div>
+              <div class="text-xs font-mono font-bold text-blue-600 mt-0.5">${item.qty} pcs × $${item.unitPrice.toFixed(2)}</div>
+            </div>
+            <button onclick="removeBasketItem(${idx})" class="text-slate-400 hover:text-rose-600 p-1 cursor-pointer" title="Remove">✕</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function removeBasketItem(idx) {
+      basket.splice(idx, 1);
+      updateBasketUI();
+    }
+
+    function openQuoteDrawer() {
+      updateBasketUI();
+      document.getElementById('quoteDrawerModal').classList.remove('hidden');
+      if (window.bocpakLenis) window.bocpakLenis.stop();
+    }
+
+    function closeQuoteDrawer() {
+      document.getElementById('quoteDrawerModal').classList.add('hidden');
+      if (window.bocpakLenis) window.bocpakLenis.start();
+    }
+
+    async function submitBasketQuote() {
+      const email = document.getElementById('quote-email-input').value.trim();
+      const feedback = document.getElementById('quote-submit-feedback');
+      if (!email || basket.length === 0) {
+        feedback.textContent = basket.length === 0 ? 'Add at least 1 item first.' : 'Please enter your work email.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+      try {
+        await fetch('/api/request-samples', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: email,
+            email,
+            company: 'Wholesale Catalog Inquiry',
+            address: 'Direct Quote Request',
+            boxStyles: basket.map(b => `${b.title} (${b.qty} pcs - ${b.branding})`).join(', ')
+          })
+        });
+      } catch (_) {}
+      feedback.textContent = `✓ Quote submitted for ${basket.length} item(s)! Pricing & dielines sent to ${email}.`;
+      feedback.classList.remove('hidden');
+    }
+
+    function initSmoothScroll() {
+      if (typeof Lenis === 'undefined') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.5
+      });
+      window.bocpakLenis = lenis;
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    // Initialize from URL query (?category=... or ?product=...)
+    window.addEventListener('DOMContentLoaded', () => {
+      initSmoothScroll();
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+      const prodParam = params.get('product');
+
+      if (catParam && ALL_CATEGORIES.includes(catParam)) {
+        activeCategory = catParam;
+      }
+
+      renderSidebarCategories();
+      renderCatalog();
+      updateBasketUI();
+
+      if (activeCategory !== "All Products") {
+        document.getElementById('catalog-heading').textContent = activeCategory;
+        document.getElementById('breadcrumb-current').textContent = activeCategory;
+      }
+
+      if (prodParam) {
+        const matched = PRODUCTS.find(x => x.id === prodParam);
+        if (matched && ALL_CATEGORIES.includes(matched.category)) {
+          activeCategory = matched.category;
+          renderSidebarCategories();
+          renderCatalog();
+          document.getElementById('catalog-heading').textContent = activeCategory;
+          document.getElementById('breadcrumb-current').textContent = activeCategory;
+        }
+        openImageLightbox(null, prodParam, 0);
+      }
+    });
+  </script>
+</body>
+</html>

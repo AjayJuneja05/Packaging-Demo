@@ -1,0 +1,18 @@
+node_modules/
+scratch/
+*.bak
+*.log
+.DS_Store
+
+# Root debug/test captures and scratch scripts (keep server.js, lib/, and public/)
+/assets/
+/*.png
+/*.ps1
+/*.js
+!/server.js
+/*.html
+
+# Leftover test/backup files inside public/
+public/index.html.bak
+public/test_hero_anim.html
+public/assets_ref_for.png

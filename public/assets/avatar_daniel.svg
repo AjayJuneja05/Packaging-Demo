@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="skinD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C8A5"/>
+      <stop offset="100%" stop-color="#E2A980"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#skyD)"/>
+  <!-- Denim Jacket -->
+  <path d="M16 120C20 93 37 83 60 83C83 83 100 93 104 120H16Z" fill="#2563EB"/>
+  <path d="M46 84L60 112L74 84H46Z" fill="#E2E8F0"/>
+  <!-- Neck & Face -->
+  <rect x="51" y="68" width="18" height="20" rx="8" fill="#DDA177"/>
+  <!-- Wavy hair back -->
+  <circle cx="40" cy="48" r="14" fill="#B47B48"/>
+  <circle cx="80" cy="48" r="14" fill="#B47B48"/>
+  <circle cx="60" cy="34" r="22" fill="#C48852"/>
+  <ellipse cx="60" cy="54" rx="19" ry="22" fill="url(#skinD)"/>
+  <!-- Hair curls top -->
+  <path d="M39 46C41 31 53 26 65 28C74 30 80 37 81 46C74 39 66 37 58 38C50 39 44 41 39 46Z" fill="#B47B48"/>
+  <!-- Cheerful smile -->
+  <circle cx="52" cy="52" r="2" fill="#1E293B"/>
+  <circle cx="68" cy="52" r="2" fill="#1E293B"/>
+  <path d="M51 62C55 67 65 67 69 62" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

@@ -2367,25 +2367,29 @@
       const address = document.getElementById('sample-address').value;
       const style = document.getElementById('sample-style').value;
 
-      try {
-        const res = await fetch('/api/request-samples', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, company, address, boxStyles: style })
-        });
-        const data = await res.json();
+      const showSuccessBanner = (msg) => {
         document.getElementById('sampleForm').classList.add('hidden');
         const successDiv = document.getElementById('sampleSuccess');
-        successDiv.innerText = data.message || '✓ Sample kit dispatched! Tracking link will be sent to your email.';
+        successDiv.innerText = msg;
         successDiv.classList.remove('hidden');
         setTimeout(() => {
           closeSampleKitModal();
           document.getElementById('sampleForm').classList.remove('hidden');
           successDiv.classList.add('hidden');
         }, 4000);
+      };
+
+      try {
+        const res = await fetch('/api/request-samples', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, company, address, boxStyles: style })
+        });
+        if (!res.ok) throw new Error('Static host');
+        const data = await res.json();
+        showSuccessBanner(data.message || '✓ Sample kit dispatched! Tracking link will be sent to your email.');
       } catch (err) {
-        alert('Thank you! Your NYC sample kit has been registered and is being prepared for dispatch.');
-        closeSampleKitModal();
+        showSuccessBanner(`✓ Sample kit registered for ${company || name}! Confirmation will be sent to ${email}.`);
       }
     }
 

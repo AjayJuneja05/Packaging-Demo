@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgExp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EBDD"/>
+      <stop offset="100%" stop-color="#E7D4BC"/>
+    </linearGradient>
+    <linearGradient id="skinExp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE0CE"/>
+      <stop offset="100%" stop-color="#F0BEA1"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#bgExp)"/>
+  <!-- Warm Red Sweater -->
+  <path d="M18 120C22 93 38 83 60 83C82 83 98 93 102 120H18Z" fill="#DC2626"/>
+  <path d="M44 84C50 93 70 93 76 84" stroke="#B91C1C" stroke-width="3" fill="none"/>
+  <!-- Hair Back -->
+  <path d="M32 52C30 30 43 20 60 20C77 20 90 30 88 52C90 68 88 86 80 94H40C32 86 30 68 32 52Z" fill="#7C3F23"/>
+  <!-- Neck & Face -->
+  <rect x="52" y="68" width="16" height="19" rx="7" fill="#E8B294"/>
+  <ellipse cx="60" cy="53" rx="18" ry="22" fill="url(#skinExp)"/>
+  <!-- Fringe & Side Waves -->
+  <path d="M39 46C42 30 52 25 62 26C73 27 80 35 81 47C74 42 66 39 58 40C51 41 44 43 39 46Z" fill="#8C4828"/>
+  <path d="M37 46C35 58 36 74 42 84" stroke="#7C3F23" stroke-width="6" stroke-linecap="round"/>
+  <path d="M83 46C85 58 84 74 78 84" stroke="#7C3F23" stroke-width="6" stroke-linecap="round"/>
+  <!-- Soft Features -->
+  <circle cx="53" cy="53" r="1.9" fill="#292524"/>
+  <circle cx="67" cy="53" r="1.9" fill="#292524"/>
+  <path d="M54 63C57.5 65.5 62.5 65.5 66 63" stroke="#C26A5A" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>
